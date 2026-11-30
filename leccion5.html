@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Español 5 - Lección 5: Artículos Indefinidos, Profesiones y Números</title>
+    <!-- Tailwind CSS con etiqueta de versión -->
+    <script src="https://cdn.tailwindcss.com?v=1.0"></script>
+    <!-- Confetti para retroalimentación positiva -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js?v=1.0"></script>
+    <style>
+        @font-face {
+            font-family: 'Platform';
+            src: local('Platform Medium'), local('Platform-Medium');
+            font-weight: 500;
+        }
+
+        :root {
+            --color-primary: #FF79AC;
+            --color-secondary: #FFB3D1;
+            --color-text: #121118;
+            --color-bg: #FFFFFF;
+            --color-divider: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Platform', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        p, .justified-text {
+            text-align: justify;
+        }
+
+        h1 {
+            color: var(--color-primary);
+            font-size: clamp(2.2rem, 4vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h2 {
+            color: var(--color-primary);
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            font-weight: 700;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .border-divider {
+            border-color: var(--color-divider);
+        }
+
+        .bg-primary {
+            background-color: var(--color-primary);
+        }
+
+        .bg-secondary {
+            background-color: var(--color-secondary);
+        }
+
+        .text-primary {
+            color: var(--color-primary);
+        }
+
+        .text-main {
+            color: var(--color-text);
+        }
+
+        .tab-btn {
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            border: 1px solid var(--color-divider);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .tab-btn:hover {
+            background-color: var(--color-secondary);
+        }
+
+        .tab-btn.active {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            border-color: var(--color-primary);
+        }
+
+        .btn-action {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            transition: opacity 0.2s;
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+
+        .ex-input:focus, .ex-select:focus {
+            outline: 2px solid var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .mc-btn {
+            border: 2px solid var(--color-divider);
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            transition: all 0.2s;
+        }
+
+        .mc-btn:hover {
+            background-color: var(--color-secondary);
+        }
+
+        .mc-btn.selected-correct {
+            background-color: #10B981 !important;
+            color: #FFFFFF !important;
+            border-color: #10B981 !important;
+        }
+
+        .mc-btn.selected-wrong {
+            background-color: #EF4444 !important;
+            color: #FFFFFF !important;
+            border-color: #EF4444 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-divider sticky top-0 z-50 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-primary text-white px-3.5 py-2 rounded-2xl font-bold text-xl tracking-wider">
+                    5
+                </div>
+                <div>
+                    <h1>Español Básico (Basic Spanish)</h1>
+                    <p class="text-sm font-semibold text-main opacity-80">Lección 5: Artículos Indefinidos, Profesiones y Verbos -AR</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <div class="bg-secondary px-3.5 py-1.5 rounded-full border border-divider text-xs font-bold text-main flex items-center gap-1.5">
+                    <span>Artículos indefinidos</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 mt-6">
+
+        <!-- Progress Banner -->
+        <div class="bg-white rounded-2xl p-4 mb-6 border border-divider flex flex-col md:flex-row justify-between items-center gap-4 shadow-sm">
+            <div class="w-full md:w-2/3">
+                <div class="flex justify-between text-sm font-bold text-main mb-1">
+                    <span>Progreso General de la Clase (Overall Class Progress)</span>
+                    <span id="progress-percentage">0%</span>
+                </div>
+                <div class="w-full bg-gray-100 h-3.5 rounded-full overflow-hidden border border-divider">
+                    <div id="progress-bar" class="bg-primary h-full transition-all duration-500 w-0"></div>
+                </div>
+            </div>
+            <button onclick="resetAll()" class="text-xs text-main hover:text-primary underline font-semibold flex items-center gap-1">
+                🔄 Reiniciar todo (Reset All)
+            </button>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8 border-b border-divider pb-2">
+            <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn active px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                📖 1. Guía Gramatical (Grammar Sheet)
+            </button>
+            <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                💼 Bloque 1: Artículos y Profesiones
+            </button>
+            <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                ✍️ Bloque 2: Verbos Nuevos (-AR)
+            </button>
+            <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                🔢 Bloque 3: Números hasta 100 &amp; Diálogo
+            </button>
+        </div>
+
+        <!-- SECTION 0: GRAMMAR & VOCABULARY REFERENCE SHEET -->
+        <section id="section-grammar" class="space-y-6">
+            <!-- Cheat Sheet Card 1: Indefinite Articles & Professions Rule -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-2xl">🎓</span>
+                    <h2 class="w-full">1. Artículos Indefinidos y Profesiones (Indefinite Articles &amp; Professions)</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center my-4">
+                    <div class="bg-secondary p-3 rounded-2xl border border-divider">
+                        <span class="block text-xs font-bold text-main">Masculino Singular</span>
+                        <span class="text-xl font-extrabold text-primary">un</span>
+                        <span class="block text-xs text-main opacity-80 mt-1">un libro (a book)</span>
+                    </div>
+                    <div class="bg-secondary p-3 rounded-2xl border border-divider">
+                        <span class="block text-xs font-bold text-main">Femenino Singular</span>
+                        <span class="text-xl font-extrabold text-primary">una</span>
+                        <span class="block text-xs text-main opacity-80 mt-1">una mesa (a table)</span>
+                    </div>
+                    <div class="bg-secondary p-3 rounded-2xl border border-divider">
+                        <span class="block text-xs font-bold text-main">Masculino Plural</span>
+                        <span class="text-xl font-extrabold text-primary">unos</span>
+                        <span class="block text-xs text-main opacity-80 mt-1">unos libros (some books)</span>
+                    </div>
+                    <div class="bg-secondary p-3 rounded-2xl border border-divider">
+                        <span class="block text-xs font-bold text-main">Femenino Plural</span>
+                        <span class="text-xl font-extrabold text-primary">unas</span>
+                        <span class="block text-xs text-main opacity-80 mt-1">unas mesas (some tables)</span>
+                    </div>
+                </div>
+
+                <!-- Crucial Rule Box -->
+                <div class="bg-gray-50 p-5 rounded-2xl border border-divider mt-4 space-y-3">
+                    <h3 class="font-bold text-primary text-base">⚠️ Regla Especial: ¿Cuándo usamos artículo con las profesiones?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-white p-4 rounded-xl border border-divider">
+                            <span class="inline-block bg-red-100 text-red-700 font-bold text-xs px-2 py-0.5 rounded mb-2">SIN ARTÍCULO (No Article)</span>
+                            <p class="justified-text text-main">
+                                Con el verbo <strong>SER</strong> solo (sin adjetivo), <strong>NO</strong> usamos <em>un / una</em>.
+                            </p>
+                            <p class="mt-2 text-xs bg-gray-50 p-2 rounded border border-divider">
+                                ✅ Ella <strong>es profesora</strong>. (She is a teacher.)<br>
+                                ✅ Yo <strong>soy médico</strong>. (I am a doctor.)
+                            </p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-divider">
+                            <span class="inline-block bg-green-100 text-green-700 font-bold text-xs px-2 py-0.5 rounded mb-2">CON ARTÍCULO (With Article)</span>
+                            <p class="justified-text text-main">
+                                Cuando hay un <strong>adjetivo</strong> que describe la profesión (como <em>bueno, malo, excelente</em>), <strong>SÍ</strong> usamos <em>un / una</em>.
+                            </p>
+                            <p class="mt-2 text-xs bg-gray-50 p-2 rounded border border-divider">
+                                ✅ Ella es <strong>una buena profesora</strong>. (She is a good teacher.)<br>
+                                ✅ Él es <strong>un médico excelente</strong>. (He is an excellent doctor.)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cheat Sheet Card 2: Lesson 5 Verbs -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-2xl">📚</span>
+                    <h2 class="w-full">2. Vocabulario de Verbos -AR (Lesson 5 Verbs)</h2>
+                </div>
+                <p class="text-sm text-main mb-4 justified-text">
+                    Todos estos verbos siguen las mismas terminaciones regulares del presente: <strong>-o, -as, -a, -amos, -an</strong>.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+                    <div class="bg-gray-50 p-3.5 rounded-2xl border border-divider flex justify-between items-center">
+                        <strong class="text-primary text-base">enseñar</strong>
+                        <span class="text-xs text-main opacity-80">(to teach)</span>
+                    </div>
+                    <div class="bg-gray-50 p-3.5 rounded-2xl border border-divider flex justify-between items-center">
+                        <strong class="text-primary text-base">mirar</strong>
+                        <span class="text-xs text-main opacity-80">(to look at / watch)</span>
+                    </div>
+                    <div class="bg-gray-50 p-3.5 rounded-2xl border border-divider flex justify-between items-center">
+                        <strong class="text-primary text-base">caminar</strong>
+                        <span class="text-xs text-main opacity-80">(to walk)</span>
+                    </div>
+                    <div class="bg-gray-50 p-3.5 rounded-2xl border border-divider flex justify-between items-center">
+                        <strong class="text-primary text-base">llevar</strong>
+                        <span class="text-xs text-main opacity-80">(to wear / to carry)</span>
+                    </div>
+                    <div class="bg-gray-50 p-3.5 rounded-2xl border border-divider flex justify-between items-center">
+                        <strong class="text-primary text-base">buscar</strong>
+                        <span class="text-xs text-main opacity-80">(to look for)</span>
+                    </div>
+                    <div class="bg-gray-50 p-3.5 rounded-2xl border border-divider flex justify-between items-center">
+                        <strong class="text-primary text-base">necesitar</strong>
+                        <span class="text-xs text-main opacity-80">(to need)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: INDEFINITE ARTICLES & PROFESSIONS -->
+        <section id="section-part1" class="space-y-6 hidden">
+            <div class="bg-primary text-white p-6 rounded-3xl shadow-sm">
+                <h2 class="text-white border-none p-0 m-0 mb-1">Bloque 1: Artículos Indefinidos y Profesiones</h2>
+                <p class="text-white text-sm opacity-90 justified-text">
+                    Practica cuándo incluir o eliminar el artículo indefinido con las profesiones y sustantivos (45 min).
+                </p>
+            </div>
+
+            <!-- Exercise 1.1: Article vs No Article (Dropdown) -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="w-full">Actividad 1.1: ¿Con artículo o sin artículo? (Article or No Article?)</h2>
+                    <span class="text-xs bg-secondary text-main font-bold px-2.5 py-1 rounded-full whitespace-nowrap">1.1</span>
+                </div>
+                <p class="text-xs text-main opacity-70 mb-6 justified-text">
+                    Selecciona <strong>un</strong>, <strong>una</strong> o <strong>X (sin artículo)</strong> según si hay un adjetivo o no.
+                </p>
+
+                <div class="space-y-4 text-sm" id="ex-1-1">
+                    <!-- Item 1 -->
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">1. Carlos es _____ ingeniero.</span>
+                            <span class="block text-xs text-main opacity-70">(Carlos is an engineer. - No adjective)</span>
+                        </div>
+                        <select data-answer="x" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Elige...</option>
+                            <option value="un">un</option>
+                            <option value="una">una</option>
+                            <option value="x">X (sin artículo)</option>
+                        </select>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">2. Carlos es _____ ingeniero muy bueno.</span>
+                            <span class="block text-xs text-main opacity-70">(Carlos is a very good engineer. - With adjective)</span>
+                        </div>
+                        <select data-answer="un" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Elige...</option>
+                            <option value="un">un</option>
+                            <option value="una">una</option>
+                            <option value="x">X (sin artículo)</option>
+                        </select>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">3. Mi madre es _____ doctora excelente.</span>
+                            <span class="block text-xs text-main opacity-70">(My mother is an excellent doctor.)</span>
+                        </div>
+                        <select data-answer="una" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Elige...</option>
+                            <option value="un">un</option>
+                            <option value="una">una</option>
+                            <option value="x">X (sin artículo)</option>
+                        </select>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">4. Tú eres _____ estudiante.</span>
+                            <span class="block text-xs text-main opacity-70">(You are a student.)</span>
+                        </div>
+                        <select data-answer="x" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Elige...</option>
+                            <option value="un">un</option>
+                            <option value="una">una</option>
+                            <option value="x">X (sin artículo)</option>
+                        </select>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">5. Ana es _____ abogada inteligente.</span>
+                            <span class="block text-xs text-main opacity-70">(Ana is an intelligent lawyer.)</span>
+                        </div>
+                        <select data-answer="una" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Elige...</option>
+                            <option value="un">un</option>
+                            <option value="una">una</option>
+                            <option value="x">X (sin artículo)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="checkSelects('ex-1-1')" class="btn-action font-bold px-6 py-2.5 rounded-xl shadow-sm">
+                        Comprobar Respuestas (Check Answers)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exercise 1.2: General Indefinite Articles (un, una, unos, unas) -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="w-full">Actividad 1.2: Completa con un, una, unos, unas</h2>
+                    <span class="text-xs bg-secondary text-main font-bold px-2.5 py-1 rounded-full whitespace-nowrap">1.2</span>
+                </div>
+                <p class="text-xs text-main opacity-70 mb-4 justified-text">
+                    Escribe el artículo indefinido correcto según género y número. Presiona <strong>Enter</strong> para avanzar.
+                </p>
+
+                <div class="space-y-4 text-sm" id="ex-1-2">
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            1. Yo llevo <input type="text" data-answer="una" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-24 text-center" placeholder="..."> mochila azul.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(I carry a blue backpack.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            2. Nosotros necesitamos <input type="text" data-answer="unos" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-24 text-center" placeholder="..."> lápices nuevos.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(We need some new pencils.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            3. Ella busca <input type="text" data-answer="un" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-24 text-center" placeholder="..."> diccionario de español.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(She looks for a Spanish dictionary.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            4. Hay <input type="text" data-answer="unas" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-24 text-center" placeholder="..."> profesoras en la oficina.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(There are some female teachers in the office.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="checkGroup('ex-1-2')" class="btn-action font-bold px-6 py-2.5 rounded-xl shadow-sm">
+                        Comprobar Artículos (Check Articles)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: NEW -AR VERBS PRACTICE -->
+        <section id="section-part2" class="space-y-6 hidden">
+            <div class="bg-primary text-white p-6 rounded-3xl shadow-sm">
+                <h2 class="text-white border-none p-0 m-0 mb-1">Bloque 2: Verbos de la Lección 5 (-AR)</h2>
+                <p class="text-white text-sm opacity-90 justified-text">
+                    Práctica intensiva con: <strong>enseñar, mirar, caminar, llevar, buscar, necesitar</strong> (45 min).
+                </p>
+            </div>
+
+            <!-- Exercise 2.1: Conjugation Fill-in-the-blank -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="w-full">Actividad 2.1: Conjuga los verbos nuevos (Conjugate the new verbs)</h2>
+                    <span class="text-xs bg-secondary text-main font-bold px-2.5 py-1 rounded-full whitespace-nowrap">2.1</span>
+                </div>
+                <p class="text-xs text-main opacity-70 mb-6 justified-text">
+                    Escribe la conjugación correcta según el sujeto. Usa <strong>Enter</strong> para pasar a la siguiente oración.
+                </p>
+
+                <div class="space-y-4 text-sm" id="ex-2-1">
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            1. La profesora <input type="text" data-answer="enseña" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-36 text-center" placeholder="enseñar"> vocabulario nuevo.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(The teacher teaches new vocabulary.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            2. Nosotros <input type="text" data-answer="caminamos" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-36 text-center" placeholder="caminar"> en el parque todos los días.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(We walk in the park every day.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            3. ¿Qué <input type="text" data-answer="buscas" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-36 text-center" placeholder="buscar"> tú en tu bolso?
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(What are you looking for in your bag?)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            4. Yo <input type="text" data-answer="llevo" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-36 text-center" placeholder="llevar"> una camisa blanca hoy.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(I wear a white shirt today.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            5. Los estudiantes <input type="text" data-answer="miran" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-36 text-center" placeholder="mirar"> la pizarra.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(The students look at the board.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            6. Yo <input type="text" data-answer="necesito" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-36 text-center" placeholder="necesitar"> un café grande.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(I need a large coffee.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="checkGroup('ex-2-1')" class="btn-action font-bold px-6 py-2.5 rounded-xl shadow-sm">
+                        Comprobar Verbos (Check Verbs)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exercise 2.2: Vocabulary Meaning in Context -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="w-full">Actividad 2.2: Selecciona el verbo correcto según el contexto</h2>
+                    <span class="text-xs bg-secondary text-main font-bold px-2.5 py-1 rounded-full whitespace-nowrap">2.2</span>
+                </div>
+
+                <div class="space-y-4 text-sm mt-4" id="ex-2-2">
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <p class="font-bold text-main mb-1 justified-text">1. Mi padre es profesor. Él _____ matemáticas. <span class="text-xs text-main opacity-70 font-normal">(My father is a teacher. He teaches math.)</span></p>
+                        <div class="grid grid-cols-3 gap-2 mt-2">
+                            <button onclick="selectMC(this, 'enseña')" class="mc-btn p-2 rounded-xl text-center font-bold">enseña</button>
+                            <button onclick="selectMC(this, 'camina')" class="mc-btn p-2 rounded-xl text-center font-bold">camina</button>
+                            <button onclick="selectMC(this, 'busca')" class="mc-btn p-2 rounded-xl text-center font-bold">busca</button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <p class="font-bold text-main mb-1 justified-text">2. No tengo mi teléfono. Yo _____ mi teléfono en la mesa. <span class="text-xs text-main opacity-70 font-normal">(I don't have my phone. I look for my phone on the table.)</span></p>
+                        <div class="grid grid-cols-3 gap-2 mt-2">
+                            <button onclick="selectMC(this, 'llevo')" class="mc-btn p-2 rounded-xl text-center font-bold">llevo</button>
+                            <button onclick="selectMC(this, 'busco')" class="mc-btn p-2 rounded-xl text-center font-bold">busco</button>
+                            <button onclick="selectMC(this, 'miro')" class="mc-btn p-2 rounded-xl text-center font-bold">miro</button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <p class="font-bold text-main mb-1 justified-text">3. Nosotros _____ televisión por la noche. <span class="text-xs text-main opacity-70 font-normal">(We watch TV at night.)</span></p>
+                        <div class="grid grid-cols-3 gap-2 mt-2">
+                            <button onclick="selectMC(this, 'miramos')" class="mc-btn p-2 rounded-xl text-center font-bold">miramos</button>
+                            <button onclick="selectMC(this, 'enseñamos')" class="mc-btn p-2 rounded-xl text-center font-bold">enseñamos</button>
+                            <button onclick="selectMC(this, 'necesitamos')" class="mc-btn p-2 rounded-xl text-center font-bold">necesitamos</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: NUMBERS TO 100 & INTEGRATED DIALOGUE -->
+        <section id="section-part3" class="space-y-6 hidden">
+            <div class="bg-primary text-white p-6 rounded-3xl shadow-sm">
+                <h2 class="text-white border-none p-0 m-0 mb-1">Bloque 3: Números hasta 100 &amp; Diálogo Final</h2>
+                <p class="text-white text-sm opacity-90 justified-text">
+                    Repaso de números (30–100) y práctica integrada de toda la lección (30 min).
+                </p>
+            </div>
+
+            <!-- Exercise 3.1: Numbers to 100 -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <h2 class="w-full">Actividad 3.1: Escribe el número en español (Write the number in Spanish)</h2>
+                <p class="text-xs text-main opacity-70 mb-4 justified-text">
+                    Recuerda: del 31 al 99 usamos la palabra <strong>"y"</strong> (ejemplo: <em>treinta y cinco</em>).
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm" id="ex-3-1">
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex justify-between items-center gap-2">
+                        <strong class="text-primary text-lg">40</strong>
+                        <input type="text" data-answer="cuarenta" class="ex-input px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-44 text-center" placeholder="Escribe en letras...">
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex justify-between items-center gap-2">
+                        <strong class="text-primary text-lg">55</strong>
+                        <input type="text" data-answer="cincuenta y cinco" class="ex-input px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-44 text-center" placeholder="Escribe en letras...">
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex justify-between items-center gap-2">
+                        <strong class="text-primary text-lg">72</strong>
+                        <input type="text" data-answer="setenta y dos" class="ex-input px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-44 text-center" placeholder="Escribe en letras...">
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex justify-between items-center gap-2">
+                        <strong class="text-primary text-lg">100</strong>
+                        <input type="text" data-answer="cien" class="ex-input px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-44 text-center" placeholder="Escribe en letras...">
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="checkGroup('ex-3-1')" class="btn-action font-bold px-6 py-2.5 rounded-xl shadow-sm">
+                        Comprobar Números (Check Numbers)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exercise 3.2: Integrated Dialogue -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <h2 class="w-full">Actividad 3.2: Diálogo Integrado (Integrated Dialogue)</h2>
+                <p class="text-xs text-main opacity-70 mb-4 justified-text">
+                    Completa la conversación usando los verbos de la Lección 5 y artículos indefinidos cuando sea necesario.
+                </p>
+
+                <div class="space-y-4 text-sm bg-gray-50 p-6 rounded-2xl border border-divider" id="ex-3-2">
+                    <p class="leading-relaxed justified-text">
+                        <strong>Sofía:</strong> ¡Hola, Luis! ¿A dónde <input type="text" data-answer="caminas" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-32 text-center" placeholder="caminar"> hoy?
+                        <span class="block text-xs text-main opacity-70 font-normal mb-2">(Hello, Luis! Where are you walking today?)</span>
+                    </p>
+
+                    <p class="leading-relaxed justified-text">
+                        <strong>Luis:</strong> Voy a la universidad. Yo <input type="text" data-answer="busco" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-32 text-center" placeholder="buscar"> a mi profesora. Ella es <input type="text" data-answer="una" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-24 text-center" placeholder="a / an"> buena profesora.
+                        <span class="block text-xs text-main opacity-70 font-normal mb-2">(I am going to the university. I am looking for my teacher. She is a good teacher.)</span>
+                    </p>
+
+                    <p class="leading-relaxed justified-text">
+                        <strong>Sofía:</strong> ¡Qué bien! ¿Qué <input type="text" data-answer="enseña" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-32 text-center" placeholder="enseñar"> ella?
+                        <span class="block text-xs text-main opacity-70 font-normal mb-2">(How nice! What does she teach?)</span>
+                    </p>
+
+                    <p class="leading-relaxed justified-text">
+                        <strong>Luis:</strong> Ella enseña historia. Yo <input type="text" data-answer="llevo" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-32 text-center" placeholder="llevar"> <input type="text" data-answer="unos" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-24 text-center" placeholder="some"> libros en mi mochila porque nosotros <input type="text" data-answer="necesitamos" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-36 text-center" placeholder="necesitar"> estudiar mucho.
+                        <span class="block text-xs text-main opacity-70 font-normal mb-2">(She teaches history. I carry some books in my backpack because we need to study a lot.)</span>
+                    </p>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="checkGroup('ex-3-2')" class="btn-action font-bold px-6 py-2.5 rounded-xl shadow-sm">
+                        Comprobar Diálogo (Check Dialogue)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Speaking Prompts -->
+            <div class="bg-secondary rounded-3xl p-6 border border-divider">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-2xl">🗣️</span>
+                    <h2 class="w-full text-main border-main">Práctica Oral con el Profesor (Speaking Prompts)</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm mt-3">
+                    <div class="bg-white p-3.5 rounded-2xl border border-divider">
+                        <span class="font-bold text-main block justified-text">1. ¿Cuál es tu profesión o la profesión de tu familia?</span>
+                        <span class="text-xs text-main opacity-70 block mb-1 justified-text">(What is your profession or your family's profession?)</span>
+                        <span class="text-xs font-bold text-primary block justified-text">Ejemplo: "Yo soy estudiante. Mi padre es un buen médico."</span>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border border-divider">
+                        <span class="font-bold text-main block justified-text">2. ¿Qué llevas en tu mochila hoy?</span>
+                        <span class="text-xs text-main opacity-70 block mb-1 justified-text">(What do you carry in your backpack today?)</span>
+                        <span class="text-xs font-bold text-primary block justified-text">Ejemplo: "Yo llevo un libro, una pluma y unos cuadernos."</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Navegación entre pestañas
+        function switchTab(tabId) {
+            document.querySelectorAll('section[id^="section-"]').forEach(sec => sec.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        }
+
+        // Salto de foco automático con Enter
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = Array.from(document.querySelectorAll('.ex-input, .ex-select'));
+            inputs.forEach((input, index) => {
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        validateSingleInput(input);
+                        if (index + 1 < inputs.length) {
+                            inputs[index + 1].focus();
+                        }
+                    }
+                });
+            });
+        });
+
+        // Validar campo individual al presionar Enter
+        function validateSingleInput(input) {
+            const userVal = input.value.trim().toLowerCase();
+            const targetVal = input.getAttribute('data-answer').toLowerCase();
+            if (userVal === targetVal && userVal !== '') {
+                input.classList.remove('border-divider', 'border-red-400');
+                input.classList.add('border-green-500', 'bg-green-50');
+            }
+            updateProgress();
+        }
+
+        // Opción múltiple
+        function selectMC(btn, answer) {
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.mc-btn').forEach(b => {
+                b.classList.remove('selected-correct', 'selected-wrong');
+            });
+
+            if (btn.innerText.trim().toLowerCase() === answer.toLowerCase()) {
+                btn.classList.add('selected-correct');
+                triggerConfetti();
+            } else {
+                btn.classList.add('selected-wrong');
+            }
+            updateProgress();
+        }
+
+        // Comprobar grupos de inputs de texto
+        function checkGroup(containerId) {
+            const container = document.getElementById(containerId);
+            const inputs = container.querySelectorAll('.ex-input');
+            let correctCount = 0;
+
+            inputs.forEach(input => {
+                const userVal = input.value.trim().toLowerCase();
+                const targetVal = input.getAttribute('data-answer').toLowerCase();
+                const parentBox = input.closest('.p-4') || input.parentElement;
+                let feedbackEl = parentBox.querySelector('.feedback');
+
+                if (userVal === targetVal) {
+                    input.classList.remove('border-divider', 'border-red-400');
+                    input.classList.add('border-green-500', 'bg-green-50');
+                    correctCount++;
+                    if (feedbackEl) {
+                        feedbackEl.classList.remove('hidden', 'text-red-600');
+                        feedbackEl.classList.add('text-green-600');
+                        feedbackEl.innerHTML = '<strong>¡Correcto! (Correct)</strong>';
+                    }
+                } else {
+                    input.classList.remove('border-divider', 'border-green-500');
+                    input.classList.add('border-red-400', 'bg-red-50');
+                    if (feedbackEl) {
+                        feedbackEl.classList.remove('hidden', 'text-green-600');
+                        feedbackEl.classList.add('text-red-600');
+                        feedbackEl.innerHTML = `<strong>Respuesta correcta:</strong> ${targetVal}`;
+                    }
+                }
+            });
+
+            if (correctCount === inputs.length && correctCount > 0) {
+                triggerConfetti();
+            }
+            updateProgress();
+        }
+
+        // Comprobar selectores desplegables
+        function checkSelects(containerId) {
+            const container = document.getElementById(containerId);
+            const selects = container.querySelectorAll('.ex-select');
+            let correctCount = 0;
+
+            selects.forEach(select => {
+                const userVal = select.value.trim().toLowerCase();
+                const targetVal = select.getAttribute('data-answer').toLowerCase();
+
+                if (userVal === targetVal) {
+                    select.classList.remove('border-divider', 'border-red-400');
+                    select.classList.add('border-green-500', 'bg-green-50');
+                    correctCount++;
+                } else {
+                    select.classList.remove('border-divider', 'border-green-500');
+                    select.classList.add('border-red-400', 'bg-red-50');
+                }
+            });
+
+            if (correctCount === selects.length && correctCount > 0) {
+                triggerConfetti();
+            }
+            updateProgress();
+        }
+
+        // Actualizar barra de progreso general
+        function updateProgress() {
+            const allInputs = document.querySelectorAll('.ex-input, .ex-select');
+            let correct = 0;
+
+            allInputs.forEach(el => {
+                const userVal = el.value.trim().toLowerCase();
+                const targetVal = el.getAttribute('data-answer').toLowerCase();
+                if (userVal === targetVal && userVal !== '') correct++;
+            });
+
+            const mcCorrect = document.querySelectorAll('.mc-btn.selected-correct').length;
+            const totalItems = allInputs.length + document.querySelectorAll('#ex-2-2 .p-4').length;
+            const totalScore = correct + mcCorrect;
+
+            const percentage = Math.round((totalScore / totalItems) * 100);
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-percentage').innerText = percentage + '%';
+        }
+
+        // Efecto de celebración
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 50,
+                    spread: 60,
+                    origin: { y: 0.7 }
+                });
+            }
+        }
+
+        // Reiniciar toda la hoja
+        function resetAll() {
+            document.querySelectorAll('.ex-input').forEach(i => {
+                i.value = '';
+                i.classList.remove('border-green-500', 'border-red-400', 'bg-green-50', 'bg-red-50');
+                i.classList.add('border-divider');
+            });
+            document.querySelectorAll('.ex-select').forEach(s => {
+                s.value = '';
+                s.classList.remove('border-green-500', 'border-red-400', 'bg-green-50', 'bg-red-50');
+                s.classList.add('border-divider');
+            });
+            document.querySelectorAll('.feedback').forEach(f => f.classList.add('hidden'));
+            document.querySelectorAll('.mc-btn').forEach(b => {
+                b.classList.remove('selected-correct', 'selected-wrong');
+            });
+            updateProgress();
+        }
+    </script>
+</body>
+</html>
