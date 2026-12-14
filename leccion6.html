@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Español 6 - Lección 6: El Verbo ESTAR y Números mayores de 100</title>
+    <!-- Tailwind CSS con etiqueta de versión -->
+    <script src="https://cdn.tailwindcss.com?v=1.0"></script>
+    <!-- Confetti para retroalimentación positiva -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js?v=1.0"></script>
+    <style>
+        @font-face {
+            font-family: 'Platform';
+            src: local('Platform Medium'), local('Platform-Medium');
+            font-weight: 500;
+        }
+
+        :root {
+            --color-primary: #FF79AC;
+            --color-secondary: #FFB3D1;
+            --color-text: #121118;
+            --color-bg: #FFFFFF;
+            --color-divider: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Platform', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        p, .justified-text {
+            text-align: justify;
+        }
+
+        h1 {
+            color: var(--color-primary);
+            font-size: clamp(2.2rem, 4vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h2 {
+            color: var(--color-primary);
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            font-weight: 700;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .border-divider {
+            border-color: var(--color-divider);
+        }
+
+        .bg-primary {
+            background-color: var(--color-primary);
+        }
+
+        .bg-secondary {
+            background-color: var(--color-secondary);
+        }
+
+        .text-primary {
+            color: var(--color-primary);
+        }
+
+        .text-main {
+            color: var(--color-text);
+        }
+
+        .tab-btn {
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            border: 1px solid var(--color-divider);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .tab-btn:hover {
+            background-color: var(--color-secondary);
+        }
+
+        .tab-btn.active {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            border-color: var(--color-primary);
+        }
+
+        .btn-action {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            transition: opacity 0.2s;
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+
+        .ex-input:focus, .ex-select:focus {
+            outline: 2px solid var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .mc-btn {
+            border: 2px solid var(--color-divider);
+            background-color: #FFFFFF;
+            color: var(--color-text);
+            transition: all 0.2s;
+        }
+
+        .mc-btn:hover {
+            background-color: var(--color-secondary);
+        }
+
+        .mc-btn.selected-correct {
+            background-color: #10B981 !important;
+            color: #FFFFFF !important;
+            border-color: #10B981 !important;
+        }
+
+        .mc-btn.selected-wrong {
+            background-color: #EF4444 !important;
+            color: #FFFFFF !important;
+            border-color: #EF4444 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-divider sticky top-0 z-50 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-primary text-white px-3.5 py-2 rounded-2xl font-bold text-xl tracking-wider">
+                    6
+                </div>
+                <div>
+                    <h1>Español Básico (Basic Spanish)</h1>
+                    <p class="text-sm font-semibold text-main opacity-80">Lección 6: El Verbo ESTAR, Estados y Números &gt; 100</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <div class="bg-secondary px-3.5 py-1.5 rounded-full border border-divider text-xs font-bold text-main flex items-center gap-1.5">
+                    <span>Verbo estar, estados y números</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 mt-6">
+
+        <!-- Progress Banner -->
+        <div class="bg-white rounded-2xl p-4 mb-6 border border-divider flex flex-col md:flex-row justify-between items-center gap-4 shadow-sm">
+            <div class="w-full md:w-2/3">
+                <div class="flex justify-between text-sm font-bold text-main mb-1">
+                    <span>Progreso General de la Clase (Overall Class Progress)</span>
+                    <span id="progress-percentage">0%</span>
+                </div>
+                <div class="w-full bg-gray-100 h-3.5 rounded-full overflow-hidden border border-divider">
+                    <div id="progress-bar" class="bg-primary h-full transition-all duration-500 w-0"></div>
+                </div>
+            </div>
+            <button onclick="resetAll()" class="text-xs text-main hover:text-primary underline font-semibold flex items-center gap-1">
+                🔄 Reiniciar todo (Reset All)
+            </button>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8 border-b border-divider pb-2">
+            <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn active px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                📖 1. Quick Review (Grammar &amp; Vocab)
+            </button>
+            <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                📍 Bloque 1: El Verbo ESTAR &amp; Listo
+            </button>
+            <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                🔢 Bloque 2: Números 100 – 1.000+
+            </button>
+            <button onclick="switchTab('part3')" id="tab-part3" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                💬 Bloque 3: Práctica Integrada &amp; Oral
+            </button>
+        </div>
+
+        <!-- SECTION 0: GRAMMAR & VOCABULARY REFERENCE SHEET (EXPLANATIONS IN ENGLISH) -->
+        <section id="section-grammar" class="space-y-6">
+            <!-- Cheat Sheet Card 1: The Verb ESTAR -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-2xl">⚡</span>
+                    <h2 class="w-full">1. The Verb ESTAR (To Be - Location, Feelings &amp; Temporary States)</h2>
+                </div>
+                <p class="text-sm text-main mb-4 justified-text">
+                    Unlike <strong>SER</strong> (used for permanent traits, professions, and origin), we use <strong>ESTAR</strong> to talk about <strong>location</strong> (where things or people are), <strong>emotions/feelings</strong>, and <strong>temporary conditions</strong>. Notice the accent marks on <em>estás, está, están</em>!
+                </p>
+
+                <!-- Conjugation Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-center my-4">
+                    <div class="bg-secondary p-3 rounded-2xl border border-divider">
+                        <span class="block text-xs font-bold text-main">Yo (I)</span>
+                        <span class="text-xl font-extrabold text-primary">estoy</span>
+                        <span class="block text-xs text-main opacity-80 mt-1">I am</span>
+                    </div>
+                    <div class="bg-secondary p-3 rounded-2xl border border-divider">
+                        <span class="block text-xs font-bold text-main">Tú (You - informal)</span>
+                        <span class="text-xl font-extrabold text-primary">estás</span>
+                        <span class="block text-xs text-main opacity-80 mt-1">You are</span>
+                    </div>
+                    <div class="bg-secondary p-3 rounded-2xl border border-divider">
+                        <span class="block text-xs font-bold text-main">Él / Ella / Ud.</span>
+                        <span class="text-xl font-extrabold text-primary">está</span>
+                        <span class="block text-xs text-main opacity-80 mt-1">He/She/You (f.) is</span>
+                    </div>
+                    <div class="bg-secondary p-3 rounded-2xl border border-divider">
+                        <span class="block text-xs font-bold text-main">Nosotros/as (We)</span>
+                        <span class="text-xl font-extrabold text-primary">estamos</span>
+                        <span class="block text-xs text-main opacity-80 mt-1">We are</span>
+                    </div>
+                    <div class="bg-secondary p-3 rounded-2xl border border-divider col-span-2 md:col-span-1">
+                        <span class="block text-xs font-bold text-main">Ellos / Ellas / Uds.</span>
+                        <span class="text-xl font-extrabold text-primary">están</span>
+                        <span class="block text-xs text-main opacity-80 mt-1">They/You all are</span>
+                    </div>
+                </div>
+
+                <!-- Special Highlight: ESTAR LISTO vs SER LISTO -->
+                <div class="bg-gray-50 p-5 rounded-2xl border border-divider mt-4 space-y-3">
+                    <h3 class="font-bold text-primary text-base">🌟 Special Use: "Estar listo/a" (To be ready)</h3>
+                    <p class="text-sm text-main justified-text">
+                        The adjective <strong>listo / lista / listos / listas</strong> changes its meaning depending on the verb! With <strong>ESTAR</strong>, it means <strong>"to be ready"</strong> (and must match gender and number with the person).
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-white p-4 rounded-xl border border-divider">
+                            <span class="inline-block bg-green-100 text-green-700 font-bold text-xs px-2 py-0.5 rounded mb-2">ESTAR + LISTO/A = TO BE READY</span>
+                            <p class="text-xs bg-gray-50 p-2.5 rounded border border-divider leading-relaxed">
+                                ✅ Yo <strong>estoy listo</strong>. (I am ready - masculine)<br>
+                                ✅ Ella <strong>está lista</strong>. (She is ready - feminine)<br>
+                                ✅ ¿<strong>Estáis / Están listos</strong>? (Are you all ready?)
+                            </p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-divider">
+                            <span class="inline-block bg-pink-100 text-pink-700 font-bold text-xs px-2 py-0.5 rounded mb-2">SER + LISTO/A = TO BE CLEVER / SMART</span>
+                            <p class="text-xs bg-gray-50 p-2.5 rounded border border-divider leading-relaxed">
+                                💡 Él <strong>es muy listo</strong>. (He is very clever/smart.)<br>
+                                💡 Ana <strong>es lista</strong>. (Ana is smart.)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Common Adjectives & Prepositions with ESTAR -->
+                <div class="mt-5">
+                    <h3 class="font-bold text-main text-sm mb-2">Common Conditions &amp; Emotions with ESTAR (Remember Gender/Number Agreement!):</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-xs">
+                        <div class="bg-gray-50 p-2.5 rounded-xl border border-divider"><strong>listo / lista</strong> (ready)</div>
+                        <div class="bg-gray-50 p-2.5 rounded-xl border border-divider"><strong>cansado / cansada</strong> (tired)</div>
+                        <div class="bg-gray-50 p-2.5 rounded-xl border border-divider"><strong>ocupado / ocupada</strong> (busy)</div>
+                        <div class="bg-gray-50 p-2.5 rounded-xl border border-divider"><strong>enfermo / enferma</strong> (sick)</div>
+                        <div class="bg-gray-50 p-2.5 rounded-xl border border-divider"><strong>contento / contenta</strong> (happy)</div>
+                        <div class="bg-gray-50 p-2.5 rounded-xl border border-divider"><strong>triste</strong> (sad)</div>
+                        <div class="bg-gray-50 p-2.5 rounded-xl border border-divider"><strong>abierto / abierta</strong> (open)</div>
+                        <div class="bg-gray-50 p-2.5 rounded-xl border border-divider"><strong>cerrado / cerrada</strong> (closed)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cheat Sheet Card 2: Numbers over 100 -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-2xl">🔢</span>
+                    <h2 class="w-full">2. Numbers over 100 (Números mayores de 100)</h2>
+                </div>
+                <p class="text-sm text-main mb-4 justified-text">
+                    In Spanish, <strong>100</strong> exact is <strong>cien</strong>. From <strong>101 to 199</strong>, we use <strong>ciento</strong> (without "y" between hundreds and tens: <em>ciento veinte</em> = 120). Hundreds from 200 to 900 agree in gender (<strong>-os / -as</strong>) with the noun they describe!
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-xs">
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-divider">
+                        <strong class="text-primary text-sm block">100</strong>
+                        <span>cien</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-divider">
+                        <strong class="text-primary text-sm block">101 – 199</strong>
+                        <span>ciento + number</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-divider">
+                        <strong class="text-primary text-sm block">200</strong>
+                        <span>doscientos / -as</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-divider">
+                        <strong class="text-primary text-sm block">300</strong>
+                        <span>trescientos / -as</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-divider">
+                        <strong class="text-primary text-sm block">400</strong>
+                        <span>cuatrocientos / -as</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-divider">
+                        <strong class="text-primary text-sm block">500 (Irregular!)</strong>
+                        <span>quinientos / -as</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-divider">
+                        <strong class="text-primary text-sm block">600</strong>
+                        <span>seiscientos / -as</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-divider">
+                        <strong class="text-primary text-sm block">700 (Irregular!)</strong>
+                        <span>setecientos / -as</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-divider">
+                        <strong class="text-primary text-sm block">800</strong>
+                        <span>ochocientos / -as</span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-divider">
+                        <strong class="text-primary text-sm block">900 (Irregular!)</strong>
+                        <span>novecientos / -as</span>
+                    </div>
+                </div>
+                <div class="mt-3 bg-secondary p-3 rounded-xl border border-divider text-xs text-main">
+                    <strong>Note on 1.000+:</strong> 1.000 = <strong>mil</strong> (never <em>un mil</em>). Example: <strong>1.450</strong> = <em>mil cuatrocientos cincuenta</em>. Notice Spanish uses a period (<strong>.</strong>) for thousands and a comma (<strong>,</strong>) for decimals!
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: THE VERB ESTAR & LISTO -->
+        <section id="section-part1" class="space-y-6 hidden">
+            <div class="bg-primary text-white p-6 rounded-3xl shadow-sm">
+                <h2 class="text-white border-none p-0 m-0 mb-1">Bloque 1: El Verbo ESTAR y "Estar listo/a"</h2>
+                <p class="text-white text-sm opacity-90 justified-text">
+                    Practice conjugating <strong>ESTAR</strong> (with correct accent marks!) and using <strong>listo/a/os/as</strong> in context (50 min).
+                </p>
+            </div>
+
+            <!-- Exercise 1.1: Conjugation of ESTAR -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="w-full">Actividad 1.1: Conjuga el verbo ESTAR (Conjugate ESTAR)</h2>
+                    <span class="text-xs bg-secondary text-main font-bold px-2.5 py-1 rounded-full whitespace-nowrap">1.1</span>
+                </div>
+                <p class="text-xs text-main opacity-70 mb-6 justified-text">
+                    Type the correct form of <strong>estar</strong> (<em>estoy, estás, está, estamos, están</em>). Don't forget the accents! Press <strong>Enter</strong> to jump to the next field.
+                </p>
+
+                <div class="space-y-4 text-sm" id="ex-1-1">
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            1. Yo <input type="text" data-answer="estoy" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-32 text-center" placeholder="estar"> listo para la clase de español.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(I am ready for Spanish class.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            2. ¿Dónde <input type="text" data-answer="están" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-32 text-center" placeholder="estar"> mis llaves?
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(Where are my keys?)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            3. María <input type="text" data-answer="está" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-32 text-center" placeholder="estar"> muy ocupada hoy.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(María is very busy today.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            4. Nosotros <input type="text" data-answer="estamos" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-32 text-center" placeholder="estar"> en la biblioteca.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(We are in the library.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            5. ¿Tú <input type="text" data-answer="estás" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-32 text-center" placeholder="estar"> cansada después del trabajo?
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(Are you tired after work?)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <label class="block text-main font-medium justified-text">
+                            6. La tienda <input type="text" data-answer="está" class="ex-input mx-1 px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-32 text-center" placeholder="estar"> cerrada los domingos.
+                            <span class="block text-xs text-main opacity-70 font-normal mt-1">(The store is closed on Sundays.)</span>
+                        </label>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="checkGroup('ex-1-1')" class="btn-action font-bold px-6 py-2.5 rounded-xl shadow-sm">
+                        Comprobar Verbo ESTAR (Check Answers)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exercise 1.2: Gender/Number Agreement with ESTAR LISTO & Conditions -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="w-full">Actividad 1.2: Estar listo/a &amp; Concordancia (Agreement Practice)</h2>
+                    <span class="text-xs bg-secondary text-main font-bold px-2.5 py-1 rounded-full whitespace-nowrap">1.2</span>
+                </div>
+                <p class="text-xs text-main opacity-70 mb-4 justified-text">
+                    Choose the correct form of <strong>listo</strong> (ready) so it matches the subject's gender and number.
+                </p>
+
+                <div class="space-y-4 text-sm" id="ex-1-2">
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">1. Sofía está _____ para salir.</span>
+                            <span class="block text-xs text-main opacity-70">(Sofía is ready to go out.)</span>
+                        </div>
+                        <select data-answer="lista" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Select...</option>
+                            <option value="listo">listo</option>
+                            <option value="lista">lista</option>
+                            <option value="listos">listos</option>
+                            <option value="listas">listas</option>
+                        </select>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">2. Carlos y Juan están _____ para el examen.</span>
+                            <span class="block text-xs text-main opacity-70">(Carlos and Juan are ready for the exam.)</span>
+                        </div>
+                        <select data-answer="listos" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Select...</option>
+                            <option value="listo">listo</option>
+                            <option value="lista">lista</option>
+                            <option value="listos">listos</option>
+                            <option value="listas">listas</option>
+                        </select>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">3. La cena (dinner - fem.) ya está _____.</span>
+                            <span class="block text-xs text-main opacity-70">(Dinner is ready now.)</span>
+                        </div>
+                        <select data-answer="lista" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Select...</option>
+                            <option value="listo">listo</option>
+                            <option value="lista">lista</option>
+                            <option value="listos">listos</option>
+                            <option value="listas">listas</option>
+                        </select>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">4. Mis amigas están _____ para viajar.</span>
+                            <span class="block text-xs text-main opacity-70">(My female friends are ready to travel.)</span>
+                        </div>
+                        <select data-answer="listas" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Select...</option>
+                            <option value="listo">listo</option>
+                            <option value="lista">lista</option>
+                            <option value="listos">listos</option>
+                            <option value="listas">listas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="checkSelects('ex-1-2')" class="btn-action font-bold px-6 py-2.5 rounded-xl shadow-sm">
+                        Comprobar Concordancia (Check Agreement)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exercise 1.3: SER vs ESTAR Quick Contrast -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="w-full">Actividad 1.3: ¿SER o ESTAR? (Quick Contrast)</h2>
+                    <span class="text-xs bg-secondary text-main font-bold px-2.5 py-1 rounded-full whitespace-nowrap">1.3</span>
+                </div>
+                <p class="text-xs text-main opacity-70 mb-4 justified-text">
+                    Remember: <strong>SER</strong> = profession, origin, or "smart/clever". <strong>ESTAR</strong> = location, feeling, or "ready".
+                </p>
+
+                <div class="space-y-4 text-sm" id="ex-1-3">
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <p class="font-bold text-main mb-1 justified-text">1. Madrid _____ en España. <span class="text-xs text-main opacity-70 font-normal">(Location: Madrid is in Spain.)</span></p>
+                        <div class="grid grid-cols-2 gap-2 mt-2">
+                            <button onclick="selectMC(this, 'está')" class="mc-btn p-2 rounded-xl text-center font-bold">está</button>
+                            <button onclick="selectMC(this, 'es')" class="mc-btn p-2 rounded-xl text-center font-bold">es</button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <p class="font-bold text-main mb-1 justified-text">2. Mi hermana _____ médica en un hospital. <span class="text-xs text-main opacity-70 font-normal">(Profession: My sister is a doctor.)</span></p>
+                        <div class="grid grid-cols-2 gap-2 mt-2">
+                            <button onclick="selectMC(this, 'está')" class="mc-btn p-2 rounded-xl text-center font-bold">está</button>
+                            <button onclick="selectMC(this, 'es')" class="mc-btn p-2 rounded-xl text-center font-bold">es</button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <p class="font-bold text-main mb-1 justified-text">3. ¡Vamos! ¿Ya _____ listo? <span class="text-xs text-main opacity-70 font-normal">(Condition: Let's go! Are you ready already?)</span></p>
+                        <div class="grid grid-cols-2 gap-2 mt-2">
+                            <button onclick="selectMC(this, 'estás')" class="mc-btn p-2 rounded-xl text-center font-bold">estás</button>
+                            <button onclick="selectMC(this, 'eres')" class="mc-btn p-2 rounded-xl text-center font-bold">eres</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: NUMBERS OVER 100 -->
+        <section id="section-part2" class="space-y-6 hidden">
+            <div class="bg-primary text-white p-6 rounded-3xl shadow-sm">
+                <h2 class="text-white border-none p-0 m-0 mb-1">Bloque 2: Números mayores de 100 (Numbers over 100)</h2>
+                <p class="text-white text-sm opacity-90 justified-text">
+                    Practice writing numbers from 100 to 2.000+ and matching gender on hundreds (40 min).
+                </p>
+            </div>
+
+            <!-- Exercise 2.1: Write the Numbers in Spanish -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="w-full">Actividad 2.1: Escribe los números en palabras (Write the numbers in words)</h2>
+                    <span class="text-xs bg-secondary text-main font-bold px-2.5 py-1 rounded-full whitespace-nowrap">2.1</span>
+                </div>
+                <p class="text-xs text-main opacity-70 mb-4 justified-text">
+                    Remember: 100 = <em>cien</em>, 101+ = <em>ciento...</em>, 500 = <em>quinientos</em>, 700 = <em>setecientos</em>, 900 = <em>novecientos</em>.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm" id="ex-2-1">
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <div class="flex justify-between items-center gap-2">
+                            <strong class="text-primary text-lg">115</strong>
+                            <input type="text" data-answer="ciento quince" class="ex-input px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-52 text-center" placeholder="Write in Spanish...">
+                        </div>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <div class="flex justify-between items-center gap-2">
+                            <strong class="text-primary text-lg">240</strong>
+                            <input type="text" data-answer="doscientos cuarenta" class="ex-input px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-52 text-center" placeholder="Write in Spanish...">
+                        </div>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <div class="flex justify-between items-center gap-2">
+                            <strong class="text-primary text-lg">532</strong>
+                            <input type="text" data-answer="quinientos treinta y dos" class="ex-input px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-52 text-center" placeholder="Write in Spanish...">
+                        </div>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <div class="flex justify-between items-center gap-2">
+                            <strong class="text-primary text-lg">780</strong>
+                            <input type="text" data-answer="setecientos ochenta" class="ex-input px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-52 text-center" placeholder="Write in Spanish...">
+                        </div>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <div class="flex justify-between items-center gap-2">
+                            <strong class="text-primary text-lg">950</strong>
+                            <input type="text" data-answer="novecientos cincuenta" class="ex-input px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-52 text-center" placeholder="Write in Spanish...">
+                        </div>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider">
+                        <div class="flex justify-between items-center gap-2">
+                            <strong class="text-primary text-lg">1.200</strong>
+                            <input type="text" data-answer="mil doscientos" class="ex-input px-3 py-1.5 border-2 border-divider rounded-xl font-bold text-main w-52 text-center" placeholder="Write in Spanish...">
+                        </div>
+                        <div class="feedback hidden text-xs font-bold mt-1"></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="checkGroup('ex-2-1')" class="btn-action font-bold px-6 py-2.5 rounded-xl shadow-sm">
+                        Comprobar Números (Check Numbers)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exercise 2.2: Gender Agreement with Hundreds (doscientos vs doscientas) -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="w-full">Actividad 2.2: Género en las centenas (Masculine vs. Feminine Hundreds)</h2>
+                    <span class="text-xs bg-secondary text-main font-bold px-2.5 py-1 rounded-full whitespace-nowrap">2.2</span>
+                </div>
+                <p class="text-xs text-main opacity-70 mb-4 justified-text">
+                    Hundreds from 200 to 900 change to <strong>-as</strong> before feminine nouns (like <em>páginas, personas, casas</em>).
+                </p>
+
+                <div class="space-y-4 text-sm" id="ex-2-2">
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">1. El libro tiene _____ páginas (300 pages - fem.).</span>
+                        </div>
+                        <select data-answer="trescientas" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Select...</option>
+                            <option value="trescientos">trescientos</option>
+                            <option value="trescientas">trescientas</option>
+                        </select>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">2. La computadora cuesta _____ dólares (500 dollars - masc.).</span>
+                        </div>
+                        <select data-answer="quinientos" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Select...</option>
+                            <option value="quinientos">quinientos</option>
+                            <option value="quinientas">quinientas</option>
+                        </select>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 rounded-2xl border border-divider flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div class="justified-text">
+                            <span class="font-bold text-main">3. Hay _____ personas en el concierto (800 people - fem.).</span>
+                        </div>
+                        <select data-answer="ochocientas" class="ex-select border-2 border-divider bg-white rounded-xl px-4 py-2 font-bold text-main">
+                            <option value="">Select...</option>
+                            <option value="ochocientos">ochocientos</option>
+                            <option value="ochocientas">ochocientas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="checkSelects('ex-2-2')" class="btn-action font-bold px-6 py-2.5 rounded-xl shadow-sm">
+                        Comprobar Centenas (Check Hundreds)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTEGRATED DIALOGUE & SPEAKING PROMPTS -->
+        <section id="section-part3" class="space-y-6 hidden">
+            <div class="bg-primary text-white p-6 rounded-3xl shadow-sm">
+                <h2 class="text-white border-none p-0 m-0 mb-1">Bloque 3: Diálogo Integrado &amp; Práctica Oral</h2>
+                <p class="text-white text-sm opacity-90 justified-text">
+                    Put everything together: <strong>ESTAR</strong>, <strong>estar listo</strong>, locations, and numbers over 100 (30 min).
+                </p>
+            </div>
+
+            <!-- Exercise 3.1: Integrated Dialogue -->
+            <div class="bg-white rounded-3xl p-6 border border-divider shadow-sm">
+                <h2 class="w-full">Actividad 3.1: Diálogo en la Tienda (At the Store Dialogue)</h2>
+                <p class="text-xs text-main opacity-70 mb-4 justified-text">
+                    Fill in the blanks using forms of <strong>estar</strong>, <strong>listo/a</strong>, and numbers in Spanish.
+                </p>
+
+                <div class="space-y-4 text-sm bg-gray-50 p-6 rounded-2xl border border-divider" id="ex-3-1">
+                    <p class="leading-relaxed justified-text">
+                        <strong>Elena:</strong> ¡Hola, Mateo! ¿Dónde <input type="text" data-answer="estás" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-28 text-center" placeholder="estar"> tú ahora?
+                        <span class="block text-xs text-main opacity-70 font-normal mb-2">(Hello, Mateo! Where are you right now?)</span>
+                    </p>
+
+                    <p class="leading-relaxed justified-text">
+                        <strong>Mateo:</strong> Yo <input type="text" data-answer="estoy" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-28 text-center" placeholder="estar"> en la tienda de tecnología. Necesito comprar un teléfono nuevo.
+                        <span class="block text-xs text-main opacity-70 font-normal mb-2">(I am at the tech store. I need to buy a new phone.)</span>
+                    </p>
+
+                    <p class="leading-relaxed justified-text">
+                        <strong>Elena:</strong> ¿Cuánto cuesta el teléfono?
+                        <span class="block text-xs text-main opacity-70 font-normal mb-2">(How much does the phone cost?)</span>
+                    </p>
+
+                    <p class="leading-relaxed justified-text">
+                        <strong>Mateo:</strong> Cuesta <input type="text" data-answer="seiscientos" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-36 text-center" placeholder="600"> dólares. ¡Ya tengo el dinero y estoy <input type="text" data-answer="listo" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-28 text-center" placeholder="ready (m.)"> para pagar!
+                        <span class="block text-xs text-main opacity-70 font-normal mb-2">(It costs 600 dollars. I already have the money and I am ready to pay!)</span>
+                    </p>
+
+                    <p class="leading-relaxed justified-text">
+                        <strong>Elena:</strong> ¡Qué bien! Mis amigos y yo <input type="text" data-answer="estamos" class="ex-input mx-1 px-2 py-1 border-2 border-divider rounded-lg font-bold text-main w-32 text-center" placeholder="estar"> en el café. ¡Ven aquí!
+                        <span class="block text-xs text-main opacity-70 font-normal mb-2">(How great! My friends and I are at the café. Come here!)</span>
+                    </p>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="checkGroup('ex-3-1')" class="btn-action font-bold px-6 py-2.5 rounded-xl shadow-sm">
+                        Comprobar Diálogo (Check Dialogue)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Speaking Prompts -->
+            <div class="bg-secondary rounded-3xl p-6 border border-divider">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-2xl">🗣️</span>
+                    <h2 class="w-full text-main border-main">Práctica Oral con el Profesor (Speaking Prompts)</h2>
+                </div>
+                <p class="text-xs text-main opacity-80 mb-4 justified-text">
+                    Answer your teacher out loud using complete sentences with <strong>ESTAR</strong> and numbers over 100:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm mt-3">
+                    <div class="bg-white p-3.5 rounded-2xl border border-divider">
+                        <span class="font-bold text-main block justified-text">1. ¿Cómo estás hoy y dónde estás ahora?</span>
+                        <span class="text-xs text-main opacity-70 block mb-1 justified-text">(How are you today and where are you right now?)</span>
+                        <span class="text-xs font-bold text-primary block justified-text">Example: "Hoy estoy muy contento y estoy en mi casa."</span>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border border-divider">
+                        <span class="font-bold text-main block justified-text">2. ¿Estás listo/a para el fin de semana? ¿Qué planes tienes?</span>
+                        <span class="text-xs text-main opacity-70 block mb-1 justified-text">(Are you ready for the weekend? What plans do you have?)</span>
+                        <span class="text-xs font-bold text-primary block justified-text">Example: "Sí, estoy listo/a. Voy a leer un libro de doscientas páginas."</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Navegación entre pestañas
+        function switchTab(tabId) {
+            document.querySelectorAll('section[id^="section-"]').forEach(sec => sec.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        }
+
+        // Salto de foco automático con Enter
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = Array.from(document.querySelectorAll('.ex-input, .ex-select'));
+            inputs.forEach((input, index) => {
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        validateSingleInput(input);
+                        if (index + 1 < inputs.length) {
+                            inputs[index + 1].focus();
+                        }
+                    }
+                });
+            });
+        });
+
+        // Validar campo individual al presionar Enter
+        function validateSingleInput(input) {
+            const userVal = input.value.trim().toLowerCase();
+            const targetVal = input.getAttribute('data-answer').toLowerCase();
+            if (userVal === targetVal && userVal !== '') {
+                input.classList.remove('border-divider', 'border-red-400');
+                input.classList.add('border-green-500', 'bg-green-50');
+            }
+            updateProgress();
+        }
+
+        // Opción múltiple
+        function selectMC(btn, answer) {
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.mc-btn').forEach(b => {
+                b.classList.remove('selected-correct', 'selected-wrong');
+            });
+
+            if (btn.innerText.trim().toLowerCase() === answer.toLowerCase()) {
+                btn.classList.add('selected-correct');
+                triggerConfetti();
+            } else {
+                btn.classList.add('selected-wrong');
+            }
+            updateProgress();
+        }
+
+        // Comprobar grupos de inputs de texto
+        function checkGroup(containerId) {
+            const container = document.getElementById(containerId);
+            const inputs = container.querySelectorAll('.ex-input');
+            let correctCount = 0;
+
+            inputs.forEach(input => {
+                const userVal = input.value.trim().toLowerCase();
+                const targetVal = input.getAttribute('data-answer').toLowerCase();
+                const parentBox = input.closest('.p-4') || input.parentElement;
+                let feedbackEl = parentBox.querySelector('.feedback');
+
+                if (userVal === targetVal) {
+                    input.classList.remove('border-divider', 'border-red-400');
+                    input.classList.add('border-green-500', 'bg-green-50');
+                    correctCount++;
+                    if (feedbackEl) {
+                        feedbackEl.classList.remove('hidden', 'text-red-600');
+                        feedbackEl.classList.add('text-green-600');
+                        feedbackEl.innerHTML = '<strong>¡Correcto! (Correct)</strong>';
+                    }
+                } else {
+                    input.classList.remove('border-divider', 'border-green-500');
+                    input.classList.add('border-red-400', 'bg-red-50');
+                    if (feedbackEl) {
+                        feedbackEl.classList.remove('hidden', 'text-green-600');
+                        feedbackEl.classList.add('text-red-600');
+                        feedbackEl.innerHTML = `<strong>Correct answer:</strong> ${targetVal}`;
+                    }
+                }
+            });
+
+            if (correctCount === inputs.length && correctCount > 0) {
+                triggerConfetti();
+            }
+            updateProgress();
+        }
+
+        // Comprobar selectores desplegables
+        function checkSelects(containerId) {
+            const container = document.getElementById(containerId);
+            const selects = container.querySelectorAll('.ex-select');
+            let correctCount = 0;
+
+            selects.forEach(select => {
+                const userVal = select.value.trim().toLowerCase();
+                const targetVal = select.getAttribute('data-answer').toLowerCase();
+
+                if (userVal === targetVal) {
+                    select.classList.remove('border-divider', 'border-red-400');
+                    select.classList.add('border-green-500', 'bg-green-50');
+                    correctCount++;
+                } else {
+                    select.classList.remove('border-divider', 'border-green-500');
+                    select.classList.add('border-red-400', 'bg-red-50');
+                }
+            });
+
+            if (correctCount === selects.length && correctCount > 0) {
+                triggerConfetti();
+            }
+            updateProgress();
+        }
+
+        // Actualizar barra de progreso general
+        function updateProgress() {
+            const allInputs = document.querySelectorAll('.ex-input, .ex-select');
+            let correct = 0;
+
+            allInputs.forEach(el => {
+                const userVal = el.value.trim().toLowerCase();
+                const targetVal = el.getAttribute('data-answer').toLowerCase();
+                if (userVal === targetVal && userVal !== '') correct++;
+            });
+
+            const mcCorrect = document.querySelectorAll('.mc-btn.selected-correct').length;
+            const totalItems = allInputs.length + document.querySelectorAll('#ex-1-3 .p-4').length;
+            const totalScore = correct + mcCorrect;
+
+            const percentage = Math.round((totalScore / totalItems) * 100);
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-percentage').innerText = percentage + '%';
+        }
+
+        // Efecto de celebración
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 50,
+                    spread: 60,
+                    origin: { y: 0.7 }
+                });
+            }
+        }
+
+        // Reiniciar toda la hoja
+        function resetAll() {
+            document.querySelectorAll('.ex-input').forEach(i => {
+                i.value = '';
+                i.classList.remove('border-green-500', 'border-red-400', 'bg-green-50', 'bg-red-50');
+                i.classList.add('border-divider');
+            });
+            document.querySelectorAll('.ex-select').forEach(s => {
+                s.value = '';
+                s.classList.remove('border-green-500', 'border-red-400', 'bg-green-50', 'bg-red-50');
+                s.classList.add('border-divider');
+            });
+            document.querySelectorAll('.feedback').forEach(f => f.classList.add('hidden'));
+            document.querySelectorAll('.mc-btn').forEach(b => {
+                b.classList.remove('selected-correct', 'selected-wrong');
+            });
+            updateProgress();
+        }
+    </script>
+</body>
+</html>
