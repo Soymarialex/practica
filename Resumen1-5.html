@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repaso General: Lecciones 1 a 5 (Nivel A1) / General Review: Lessons 1 to 5 | Spanish Lessons with María C.</title>
+  <!-- Google Fonts: Fredoka y Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            flamingo: '#FF79AC',
+            flamingoDark: '#D95B8B',
+            lightPink: '#FFB3D1',
+            softPink: '#FFEBF2',
+            eerieBlack: '#121118',
+            cloudWhite: '#F8F9FA',
+            mintGreen: '#2EC4B6',
+            mintBg: '#D4EDDA',
+            sunYellow: '#FF9F1C',
+            coralRed: '#FF5964',
+            coralBg: '#F8D7DA'
+          },
+          fontFamily: {
+            display: ['Fredoka', 'Segoe UI', 'sans-serif'],
+            body: ['Quicksand', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #F8F9FA;
+      color: #121118;
+      font-family: 'Quicksand', 'Segoe UI', Roboto, sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-fredoka {
+      font-family: 'Fredoka', 'Segoe UI', sans-serif;
+    }
+
+    /* Tarjetas con estética María C. */
+    .lesson-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 2px solid #FFEBF2;
+      box-shadow: 0 8px 20px rgba(255, 121, 172, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lesson-card:hover {
+      box-shadow: 0 10px 25px rgba(255, 121, 172, 0.14);
+    }
+
+    /* Botones con relieve 3D */
+    .btn-3d {
+      font-family: 'Fredoka', 'Segoe UI', sans-serif;
+      background-color: #FF79AC;
+      color: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 5px 0 #D95B8B;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-3d:hover {
+      background-color: #ff67a0;
+    }
+
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #D95B8B;
+    }
+
+    .btn-3d-secondary {
+      font-family: 'Fredoka', 'Segoe UI', sans-serif;
+      background-color: #FFEBF2;
+      color: #D95B8B;
+      border: 2px solid #FFB3D1;
+      border-radius: 16px;
+      box-shadow: 0 4px 0 #FFB3D1;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-3d-secondary:hover {
+      background-color: #ffdce8;
+    }
+
+    .btn-3d-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #FFB3D1;
+    }
+
+    .btn-3d-mint {
+      font-family: 'Fredoka', 'Segoe UI', sans-serif;
+      background-color: #2EC4B6;
+      color: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 5px 0 #21968b;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-3d-mint:hover {
+      background-color: #27b3a6;
+    }
+
+    .btn-3d-mint:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #21968b;
+    }
+
+    /* Campos de entrada interactivos */
+    .practice-input {
+      border: 2px solid #FFB3D1;
+      border-radius: 12px;
+      background-color: #FFFBFD;
+      color: #121118;
+      font-weight: 700;
+      padding: 4px 10px;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .practice-input:focus {
+      border-color: #FF79AC;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(255, 121, 172, 0.25);
+    }
+
+    .input-correct {
+      border-color: #2EC4B6 !important;
+      background-color: #D4EDDA !important;
+      color: #155724 !important;
+    }
+
+    .input-incorrect {
+      border-color: #FF5964 !important;
+      background-color: #F8D7DA !important;
+      color: #721c24 !important;
+    }
+
+    /* Estilo de tablas */
+    .styled-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #FFEBF2;
+    }
+
+    .styled-table th {
+      background-color: #FFEBF2;
+      color: #121118;
+      font-family: 'Fredoka', 'Segoe UI', sans-serif;
+      font-weight: 600;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .styled-table td {
+      padding: 10px 14px;
+      border-top: 1px solid #FFEBF2;
+      background-color: #FFFFFF;
+    }
+
+    .styled-table tr:nth-child(even) td {
+      background-color: #FFF9FB;
+    }
+
+    /* Estilo sutil para traducción al inglés */
+    .en-sub {
+      color: #5c586b;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Contenedor Principal (max-width 900px) -->
+  <main class="w-full max-w-[900px] mx-auto px-4 sm:px-6 py-8 flex-grow">
+
+    <!-- Banner de Cabecera -->
+    <header class="bg-white rounded-[24px] border-2 border-lightPink p-6 sm:p-8 mb-8 shadow-sm text-center relative overflow-hidden">
+      <div class="inline-block bg-softPink text-flamingoDark font-fredoka font-semibold text-sm px-4 py-1.5 rounded-full mb-3 border border-lightPink">
+        Spanish Lessons with María C. • Nivel A1 / Level A1
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-bold text-eerieBlack tracking-tight mb-2">
+        Repaso General: <span class="text-flamingo">Lecciones 1 a 5 (Nivel A1)</span>
+        <span class="block text-lg sm:text-2xl font-semibold text-gray-600 mt-1">
+          General Review: Lessons 1 to 5 (Level A1)
+        </span>
+      </h1>
+      <p class="text-sm sm:text-base text-gray-700 font-semibold max-w-2xl mx-auto mb-6 leading-relaxed">
+        Resumen explicativo de cómo funciona cada tema y ejercicios interactivos para poner todo en práctica.
+        <span class="block en-sub font-medium mt-0.5">
+          Explanatory summary of how each topic works and interactive exercises to put everything into practice.
+        </span>
+      </p>
+
+      <!-- Navegación rápida (Pills) -->
+      <nav aria-label="Navegación de lecciones / Lesson navigation" class="flex flex-wrap justify-center gap-2 sm:gap-2.5">
+        <a href="#leccion-1" class="px-3.5 py-2 rounded-full bg-softPink hover:bg-lightPink text-eerieBlack font-fredoka text-xs sm:text-sm font-medium transition">
+          1. Introducción / Intro
+        </a>
+        <a href="#leccion-2" class="px-3.5 py-2 rounded-full bg-softPink hover:bg-lightPink text-eerieBlack font-fredoka text-xs sm:text-sm font-medium transition">
+          2. Artículos y Sustantivos / Articles & Nouns
+        </a>
+        <a href="#leccion-3" class="px-3.5 py-2 rounded-full bg-softPink hover:bg-lightPink text-eerieBlack font-fredoka text-xs sm:text-sm font-medium transition">
+          3. Ser y Pronombres / Ser & Pronouns
+        </a>
+        <a href="#leccion-4" class="px-3.5 py-2 rounded-full bg-softPink hover:bg-lightPink text-eerieBlack font-fredoka text-xs sm:text-sm font-medium transition">
+          4. Verbos -ar / -ar Verbs
+        </a>
+        <a href="#leccion-5" class="px-3.5 py-2 rounded-full bg-softPink hover:bg-lightPink text-eerieBlack font-fredoka text-xs sm:text-sm font-medium transition">
+          5. Indefinidos y Números / Indefinite & Numbers
+        </a>
+        <a href="#zona-practica" class="px-4 py-2 rounded-full bg-flamingo text-white hover:bg-flamingoDark font-fredoka text-xs sm:text-sm font-semibold shadow-sm transition">
+          Práctica / Practice ✍️
+        </a>
+      </nav>
+    </header>
+
+    <!-- SECCIÓN DE RESÚMENES EXPLICATIVOS -->
+    <section aria-label="Resúmenes de las lecciones / Lesson summaries" class="space-y-6 mb-10">
+
+      <!-- LECCIÓN 1 -->
+      <article id="leccion-1" class="lesson-card p-6 sm:p-7 scroll-mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-flamingo text-white font-fredoka font-bold text-lg flex items-center justify-center shadow-sm">
+              1
+            </span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-eerieBlack">
+                Introducción al idioma español <span class="text-flamingoDark font-semibold text-base sm:text-lg">/ Introduction to the Spanish Language</span>
+              </h2>
+            </div>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider bg-softPink text-flamingoDark px-3 py-1 rounded-full">
+            Pronunciación / Pronunciation
+          </span>
+        </div>
+
+        <div class="text-gray-800 font-medium mb-4 leading-relaxed bg-cloudWhite p-3.5 rounded-2xl border border-gray-100">
+          <p>
+            <strong class="text-eerieBlack">¿Cómo funciona?</strong> El español es una lengua fonética y muy regular: casi siempre se pronuncia exactamente como se escribe, manteniendo sonidos claros y consistentes.
+          </p>
+          <p class="en-sub text-sm mt-1">
+            <strong>How does it work?</strong> Spanish is a phonetic and very regular language: words are almost always pronounced exactly as they are spelled, keeping clear and consistent sounds.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="bg-softPink/60 rounded-2xl p-4 border border-lightPink/60">
+            <h3 class="font-fredoka font-semibold text-base text-flamingoDark mb-1.5">
+              Las 5 vocales (a, e, i, o, u)
+              <span class="block text-xs font-normal en-sub">The 5 vowels</span>
+            </h3>
+            <p class="text-sm text-gray-800 mb-1.5">
+              Siempre tienen un único sonido puro, corto y claro. Nunca cambian ni se alargan como en inglés.
+            </p>
+            <p class="text-xs en-sub">
+              They always have a single pure, short, and clear sound. They never change or glide like in English.
+            </p>
+          </div>
+          <div class="bg-softPink/60 rounded-2xl p-4 border border-lightPink/60">
+            <h3 class="font-fredoka font-semibold text-base text-flamingoDark mb-1.5">
+              Consonantes especiales
+              <span class="block text-xs font-normal en-sub">Special consonants</span>
+            </h3>
+            <ul class="text-sm text-gray-800 space-y-1.5">
+              <li><strong>h:</strong> siempre muda / <span class="en-sub text-xs">always silent</span> (<em>hola</em>).</li>
+              <li><strong>j / g (e, i):</strong> sonido fuerte / <span class="en-sub text-xs">strong "h" sound</span> (<em>joven, gente</em>).</li>
+              <li><strong>ll / y:</strong> sonido suave / <span class="en-sub text-xs">soft "y" sound</span> (<em>calle, yo</em>).</li>
+              <li><strong>ñ:</strong> como <em>ny</em> en canyon (<em>español</em>).</li>
+              <li><strong>r / rr:</strong> suave vs. vibrante / <span class="en-sub text-xs">soft tap vs. rolled trill</span> (<em>pero / perro</em>).</li>
+            </ul>
+          </div>
+          <div class="bg-softPink/60 rounded-2xl p-4 border border-lightPink/60">
+            <h3 class="font-fredoka font-semibold text-base text-flamingoDark mb-1.5">
+              Tildes y signos
+              <span class="block text-xs font-normal en-sub">Accent marks & punctuation</span>
+            </h3>
+            <p class="text-sm text-gray-800 mb-1.5">
+              La tilde (<strong>á, é, í, ó, ú</strong>) marca dónde va la fuerza de voz. Las preguntas y exclamaciones abren y cierran: <strong>¿...?</strong> y <strong>¡...!</strong>.
+            </p>
+            <p class="text-xs en-sub">
+              Accent marks show word stress. Questions and exclamations use opening and closing marks: <strong>¿...?</strong> and <strong>¡...!</strong>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 2 -->
+      <article id="leccion-2" class="lesson-card p-6 sm:p-7 scroll-mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-flamingo text-white font-fredoka font-bold text-lg flex items-center justify-center shadow-sm">
+              2
+            </span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-eerieBlack">
+                Artículos definidos y sustantivos <span class="text-flamingoDark font-semibold text-base sm:text-lg">/ Definite Articles and Nouns</span>
+              </h2>
+            </div>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider bg-softPink text-flamingoDark px-3 py-1 rounded-full">
+            Género y número / Gender & Number
+          </span>
+        </div>
+
+        <div class="text-gray-800 font-medium mb-4 leading-relaxed bg-cloudWhite p-3.5 rounded-2xl border border-gray-100">
+          <p>
+            <strong class="text-eerieBlack">¿Cómo funciona?</strong> Todos los sustantivos en español tienen <strong>género</strong> (masculino o femenino) y <strong>número</strong> (singular o plural). Los artículos definidos (equivalentes a <em>"the"</em>) deben concordar siempre con el sustantivo.
+          </p>
+          <p class="en-sub text-sm mt-1">
+            <strong>How does it work?</strong> All nouns in Spanish have <strong>gender</strong> (masculine or feminine) and <strong>number</strong> (singular or plural). Definite articles (equivalent to <em>"the"</em>) must always agree with the noun.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto mb-4">
+          <table class="styled-table text-sm">
+            <thead>
+              <tr>
+                <th>Género y número <span class="block text-xs font-normal en-sub">Gender & number</span></th>
+                <th>Artículo <span class="block text-xs font-normal en-sub">Article</span></th>
+                <th>Terminaciones frecuentes <span class="block text-xs font-normal en-sub">Common endings</span></th>
+                <th>Ejemplos <span class="block text-xs font-normal en-sub">Examples</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold">Masculino singular <span class="block text-xs font-normal en-sub">Masculine singular</span></td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">el</span></td>
+                <td><code>-o</code>, <code>-ma</code> <span class="text-xs en-sub">(Greek origin)</span></td>
+                <td><em>el libro, el problema, el agua*</em></td>
+              </tr>
+              <tr>
+                <td class="font-bold">Femenino singular <span class="block text-xs font-normal en-sub">Feminine singular</span></td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">la</span></td>
+                <td><code>-a</code>, <code>-ción</code>, <code>-sión</code>, <code>-dad</code>, <code>-tad</code></td>
+                <td><em>la casa, la ciudad, la nación</em></td>
+              </tr>
+              <tr>
+                <td class="font-bold">Masculino plural <span class="block text-xs font-normal en-sub">Masculine plural</span></td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">los</span></td>
+                <td>vocal + <code>-s</code> / consonante + <code>-es</code></td>
+                <td><em>los libros, los profesores</em></td>
+              </tr>
+              <tr>
+                <td class="font-bold">Femenino plural <span class="block text-xs font-normal en-sub">Feminine plural</span></td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">las</span></td>
+                <td>vocal + <code>-s</code> / consonante + <code>-es</code></td>
+                <td><em>las casas, las ciudades</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-softPink/50 rounded-2xl p-3.5 border border-lightPink/60 text-sm text-gray-800 space-y-1.5">
+          <p>
+            <strong class="text-eerieBlack">Reglas del plural:</strong> Vocal + <strong>-s</strong> (<em>chico → chicos</em>) • Consonante + <strong>-es</strong> (<em>papel → papeles</em>) • Terminados en <strong>-z</strong> cambian a <strong>-ces</strong> (<em>lápiz → lápices</em>).
+          </p>
+          <p class="en-sub text-xs">
+            <strong>Plural rules:</strong> Vowel + <strong>-s</strong> • Consonant + <strong>-es</strong> • Words ending in <strong>-z</strong> change to <strong>-ces</strong>. <br>
+            *Note: Feminine nouns starting with a stressed "a" sound take <em>el</em> in singular (<em>el agua</em>), but remain feminine (<em>el agua fría / las aguas</em>).
+          </p>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 3 -->
+      <article id="leccion-3" class="lesson-card p-6 sm:p-7 scroll-mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-flamingo text-white font-fredoka font-bold text-lg flex items-center justify-center shadow-sm">
+              3
+            </span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-eerieBlack">
+                Pronombres personales y el verbo <em>Ser</em> <span class="text-flamingoDark font-semibold text-base sm:text-lg">/ Subject Pronouns and the Verb Ser</span>
+              </h2>
+            </div>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider bg-softPink text-flamingoDark px-3 py-1 rounded-full">
+            Identidad y origen / Identity & Origin
+          </span>
+        </div>
+
+        <div class="text-gray-800 font-medium mb-4 leading-relaxed bg-cloudWhite p-3.5 rounded-2xl border border-gray-100">
+          <p>
+            <strong class="text-eerieBlack">¿Cómo funciona?</strong> Los pronombres indican quién realiza la acción (en español pueden omitirse porque el verbo ya indica la persona). Usamos <strong>ser</strong> para identidad, características esenciales, origen, profesión y hora.
+          </p>
+          <p class="en-sub text-sm mt-1">
+            <strong>How does it work?</strong> Subject pronouns show who performs the action (often omitted in Spanish since the verb ending already identifies the subject). Use <strong>ser</strong> ("to be") for identity, essential traits, origin, profession, and time.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="styled-table text-sm">
+            <thead>
+              <tr>
+                <th>Pronombre sujeto <span class="block text-xs font-normal en-sub">Subject pronoun</span></th>
+                <th>Verbo <em>ser</em> <span class="block text-xs font-normal en-sub">Verb ser</span></th>
+                <th>Uso y notas clave <span class="block text-xs font-normal en-sub">Usage & key notes</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold">yo <span class="en-sub font-normal text-xs">(I)</span></td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">soy</span></td>
+                <td>1.ª persona singular (<em>Yo soy estudiante</em>) <span class="block text-xs en-sub">1st person singular</span></td>
+              </tr>
+              <tr>
+                <td class="font-bold">tú <span class="en-sub font-normal text-xs">(you - informal)</span></td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">eres</span></td>
+                <td>2.ª persona singular informal (<em>Tú eres amable</em>) <span class="block text-xs en-sub">2nd person singular informal</span></td>
+              </tr>
+              <tr>
+                <td class="font-bold">él / ella / usted <span class="en-sub font-normal text-xs">(he / she / you formal)</span></td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">es</span></td>
+                <td>3.ª persona singular (<em>usted</em> expresa formalidad) <span class="block text-xs en-sub">3rd person singular ("usted" is formal)</span></td>
+              </tr>
+              <tr>
+                <td class="font-bold">nosotros / nosotras <span class="en-sub font-normal text-xs">(we)</span></td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">somos</span></td>
+                <td>1.ª persona plural (<em>nosotras</em> si todas son mujeres) <span class="block text-xs en-sub">1st person plural ("nosotras" = all female)</span></td>
+              </tr>
+              <tr>
+                <td class="font-bold">vosotros / vosotras <span class="en-sub font-normal text-xs">(you all - Spain)</span></td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">sois</span></td>
+                <td>2.ª persona plural informal (principalmente en España) <span class="block text-xs en-sub">2nd person plural informal (mainly in Spain)</span></td>
+              </tr>
+              <tr>
+                <td class="font-bold">ellos / ellas / ustedes <span class="en-sub font-normal text-xs">(they / you all)</span></td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">son</span></td>
+                <td>3.ª persona plural (<em>ustedes</em> es plural en América) <span class="block text-xs en-sub">3rd person plural ("ustedes" = general plural in Latin America)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 4 -->
+      <article id="leccion-4" class="lesson-card p-6 sm:p-7 scroll-mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-flamingo text-white font-fredoka font-bold text-lg flex items-center justify-center shadow-sm">
+              4
+            </span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-eerieBlack">
+                Verbos regulares en <em>-ar</em> en presente <span class="text-flamingoDark font-semibold text-base sm:text-lg">/ Regular -ar Verbs in the Present</span>
+              </h2>
+            </div>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider bg-softPink text-flamingoDark px-3 py-1 rounded-full">
+            Acciones y rutinas / Actions & Routines
+          </span>
+        </div>
+
+        <div class="text-gray-800 font-medium mb-4 leading-relaxed bg-cloudWhite p-3.5 rounded-2xl border border-gray-100">
+          <p>
+            <strong class="text-eerieBlack">¿Cómo funciona?</strong> Para conjugar un verbo regular terminado en <strong>-ar</strong> en presente, quitamos <code>-ar</code> para obtener la <strong>raíz</strong> (ej. <code>habl-</code>, <code>estudi-</code>) y añadimos la terminación de cada persona. Se usa para rutinas, hechos generales y acciones actuales.
+          </p>
+          <p class="en-sub text-sm mt-1">
+            <strong>How does it work?</strong> To conjugate a regular <strong>-ar</strong> verb in the present tense, drop <code>-ar</code> to find the <strong>stem</strong> (e.g., <code>habl-</code>, <code>estudi-</code>) and add the ending for each subject. Used for routines, general facts, and current actions.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="styled-table text-sm">
+            <thead>
+              <tr>
+                <th>Sujeto <span class="block text-xs font-normal en-sub">Subject</span></th>
+                <th>Terminación <span class="block text-xs font-normal en-sub">Ending</span></th>
+                <th><em>hablar</em> (to speak)</th>
+                <th><em>estudiar</em> (to study)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold">yo</td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">-o</span></td>
+                <td>habl<strong>o</strong></td>
+                <td>estudi<strong>o</strong></td>
+              </tr>
+              <tr>
+                <td class="font-bold">tú</td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">-as</span></td>
+                <td>habl<strong>as</strong></td>
+                <td>estudi<strong>as</strong></td>
+              </tr>
+              <tr>
+                <td class="font-bold">él / ella / usted</td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">-a</span></td>
+                <td>habl<strong>a</strong></td>
+                <td>estudi<strong>a</strong></td>
+              </tr>
+              <tr>
+                <td class="font-bold">nosotros / nosotras</td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">-amos</span></td>
+                <td>habl<strong>amos</strong></td>
+                <td>estudi<strong>amos</strong></td>
+              </tr>
+              <tr>
+                <td class="font-bold">vosotros / vosotras</td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">-áis</span></td>
+                <td>habl<strong>áis</strong></td>
+                <td>estudi<strong>áis</strong></td>
+              </tr>
+              <tr>
+                <td class="font-bold">ellos / ellas / ustedes</td>
+                <td><span class="px-2.5 py-0.5 rounded-lg bg-softPink text-flamingoDark font-bold">-an</span></td>
+                <td>habl<strong>an</strong></td>
+                <td>estudi<strong>an</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- LECCIÓN 5 -->
+      <article id="leccion-5" class="lesson-card p-6 sm:p-7 scroll-mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-flamingo text-white font-fredoka font-bold text-lg flex items-center justify-center shadow-sm">
+              5
+            </span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-eerieBlack">
+                Artículos indefinidos y números hasta el 100 <span class="text-flamingoDark font-semibold text-base sm:text-lg">/ Indefinite Articles and Numbers to 100</span>
+              </h2>
+            </div>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider bg-softPink text-flamingoDark px-3 py-1 rounded-full">
+            Cantidad / Quantity
+          </span>
+        </div>
+
+        <div class="text-gray-800 font-medium mb-4 leading-relaxed bg-cloudWhite p-3.5 rounded-2xl border border-gray-100">
+          <p>
+            <strong class="text-eerieBlack">¿Cómo funciona?</strong> Los artículos indefinidos (<em>"un / una / unos / unas"</em>) acompañan a sustantivos no específicos y concuerdan en género y número. Los números del 0 al 100 siguen patrones regulares a partir del 30.
+          </p>
+          <p class="en-sub text-sm mt-1">
+            <strong>How does it work?</strong> Indefinite articles (<em>"a / an / some"</em>) accompany non-specific nouns and agree in gender and number. Numbers from 0 to 100 follow regular patterns starting at 30.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Subbloque Artículos Indefinidos -->
+          <div class="bg-softPink/50 rounded-2xl p-4 border border-lightPink/70">
+            <h3 class="font-fredoka font-semibold text-base text-flamingoDark mb-2.5">
+              Artículos indefinidos <span class="text-xs font-normal en-sub">/ Indefinite articles</span>
+            </h3>
+            <div class="grid grid-cols-2 gap-2.5 text-sm">
+              <div class="bg-white p-3 rounded-xl border border-lightPink">
+                <span class="text-xs text-gray-500 block">Masc. Singular (a/an)</span>
+                <strong class="text-flamingoDark text-base">un</strong> <em>perro</em>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-lightPink">
+                <span class="text-xs text-gray-500 block">Fem. Singular (a/an)</span>
+                <strong class="text-flamingoDark text-base">una</strong> <em>mesa</em>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-lightPink">
+                <span class="text-xs text-gray-500 block">Masc. Plural (some)</span>
+                <strong class="text-flamingoDark text-base">unos</strong> <em>perros</em>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-lightPink">
+                <span class="text-xs text-gray-500 block">Fem. Plural (some)</span>
+                <strong class="text-flamingoDark text-base">unas</strong> <em>mesas</em>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subbloque Números hasta el 100 -->
+          <div class="bg-softPink/50 rounded-2xl p-4 border border-lightPink/70">
+            <h3 class="font-fredoka font-semibold text-base text-flamingoDark mb-2.5">
+              Números del 0 al 100 <span class="text-xs font-normal en-sub">/ Numbers from 0 to 100</span>
+            </h3>
+            <ul class="text-sm text-gray-800 space-y-1.5">
+              <li>
+                <strong>0–15:</strong> <em>cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince</em>.
+              </li>
+              <li>
+                <strong>16–29 <span class="en-sub text-xs font-normal">(one word / una sola palabra)</span>:</strong> <em>dieciséis... veinte, veintiuno, <strong>veintidós</strong>, veintitrés... <strong>veintiséis</strong>... veintinueve</em>.
+              </li>
+              <li>
+                <strong>30–99 <span class="en-sub text-xs font-normal">(tens + y + ones)</span>:</strong> <em>treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa</em> + <strong>y</strong> + unidad (<em>cuarenta y ocho</em>).
+              </li>
+              <li>
+                <strong>100:</strong> <strong>cien</strong> <span class="en-sub text-xs">(exact 100)</span> / <strong>ciento</strong> <span class="en-sub text-xs">(followed by another number: <em>ciento uno</em>)</span>.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ZONA DE PRÁCTICA INTERACTIVA -->
+    <section id="zona-practica" aria-label="Ejercicios prácticos interactivos / Interactive practice exercises" class="lesson-card p-6 sm:p-8 border-2 border-flamingo/40 scroll-mt-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b-2 border-softPink">
+        <div>
+          <span class="inline-block bg-flamingo text-white font-fredoka text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-1.5">
+            Práctica Interactiva / Interactive Practice
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-eerieBlack">¡A practicar! <span class="text-flamingoDark text-xl sm:text-2xl">/ Practice Exercises</span></h2>
+          <p class="text-sm text-gray-700 font-medium mt-1">
+            Escribe tus respuestas en español y presiona <kbd class="px-1.5 py-0.5 bg-softPink text-flamingoDark rounded font-bold text-xs">Enter</kbd> para avanzar al siguiente espacio.
+            <span class="block en-sub text-xs mt-0.5">
+              Type your answers in Spanish and press Enter to move to the next blank.
+            </span>
+          </p>
+        </div>
+
+        <!-- Marcador de puntuación con estrella Sun Yellow (#FF9F1C) -->
+        <div class="bg-softPink border-2 border-lightPink rounded-2xl px-4 py-3 text-center min-w-[155px] self-start sm:self-auto">
+          <span class="text-xs font-bold uppercase tracking-wider text-flamingoDark block">
+            Puntuación / Score
+          </span>
+          <div class="flex items-center justify-center gap-1.5 mt-0.5">
+            <span class="text-sunYellow text-xl" aria-hidden="true">★</span>
+            <span id="score-display" class="font-fredoka text-2xl font-bold text-eerieBlack">0 / 16</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de Ejercicios (Items en español) -->
+      <div id="exercises-container" class="space-y-8">
+
+        <!-- PARTE A -->
+        <div>
+          <h3 class="font-fredoka text-lg sm:text-xl font-bold text-flamingoDark mb-2 flex flex-wrap items-center gap-2">
+            <span class="bg-softPink px-3 py-1 rounded-xl border border-lightPink">Parte A / Part A</span>
+            <span>Pronunciación, artículos y género/número <span class="text-sm font-normal en-sub">(Lessons 1, 2 & 5)</span></span>
+          </h3>
+          <p class="text-sm text-gray-700 mb-4 font-medium">
+            Completa con el artículo definido o indefinido correcto y escribe los plurales solicitados.
+            <span class="block en-sub text-xs mt-0.5">Complete with the correct definite or indefinite article and write the requested plurals in Spanish.</span>
+          </p>
+
+          <ol class="space-y-4 text-base font-medium text-eerieBlack">
+            <li class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80">
+              <span class="font-bold text-flamingoDark mr-1">1.</span>
+              Necesito
+              <input type="text" data-answer="un" class="practice-input w-20 text-center mx-1" placeholder="..." aria-label="Ejercicio 1" />
+              bolígrafo negro para escribir. <span class="text-xs text-gray-500">(artículo indefinido)</span>
+            </li>
+
+            <li class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80">
+              <span class="font-bold text-flamingoDark mr-1">2.</span>
+              <input type="text" data-answer="el" class="practice-input w-20 text-center mx-1" placeholder="..." aria-label="Ejercicio 2a" />
+              agua es importante, pero hoy tomo
+              <input type="text" data-answer="un" class="practice-input w-20 text-center mx-1" placeholder="..." aria-label="Ejercicio 2b" />
+              café. <span class="text-xs text-gray-500">(definido / indefinido)</span>
+            </li>
+
+            <li class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80">
+              <span class="font-bold text-flamingoDark mr-1">3.</span>
+              En la mochila hay
+              <input type="text" data-answer="unos" class="practice-input w-24 text-center mx-1" placeholder="..." aria-label="Ejercicio 3" />
+              libros interesantes. <span class="text-xs text-gray-500">(plural indefinido)</span>
+            </li>
+
+            <li class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80">
+              <span class="font-bold text-flamingoDark mr-1">4.</span>
+              Escribe la forma plural correcta (artículo + sustantivo): <span class="text-xs en-sub">(Write the plural form)</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+                <div class="bg-white p-3 rounded-xl border border-lightPink/60 flex flex-col gap-1.5">
+                  <span class="text-sm text-gray-600"><em>el lápiz</em> →</span>
+                  <input type="text" data-answer="los lápices" class="practice-input w-full" placeholder="..." aria-label="Plural de el lápiz" />
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-lightPink/60 flex flex-col gap-1.5">
+                  <span class="text-sm text-gray-600"><em>la ciudad</em> →</span>
+                  <input type="text" data-answer="las ciudades" class="practice-input w-full" placeholder="..." aria-label="Plural de la ciudad" />
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-lightPink/60 flex flex-col gap-1.5">
+                  <span class="text-sm text-gray-600"><em>el chico</em> →</span>
+                  <input type="text" data-answer="los chicos" class="practice-input w-full" placeholder="..." aria-label="Plural de el chico" />
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- PARTE B -->
+        <div>
+          <h3 class="font-fredoka text-lg sm:text-xl font-bold text-flamingoDark mb-2 flex flex-wrap items-center gap-2">
+            <span class="bg-softPink px-3 py-1 rounded-xl border border-lightPink">Parte B / Part B</span>
+            <span>El verbo <em>ser</em> y verbos regulares en <em>-ar</em> <span class="text-sm font-normal en-sub">(Lessons 3 & 4)</span></span>
+          </h3>
+          <p class="text-sm text-gray-700 mb-4 font-medium">
+            Conjuga correctamente cada verbo entre paréntesis en tiempo presente.
+            <span class="block en-sub text-xs mt-0.5">Conjugate each verb in parentheses in the present tense.</span>
+          </p>
+
+          <ol start="5" class="space-y-4 text-base font-medium text-eerieBlack">
+            <li class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80">
+              <span class="font-bold text-flamingoDark mr-1">5.</span>
+              María y yo
+              <input type="text" data-answer="somos" class="practice-input w-28 text-center mx-1" placeholder="(ser)" aria-label="Ejercicio 5a" />
+              de Venezuela, y
+              <input type="text" data-answer="estudiamos" class="practice-input w-32 text-center mx-1" placeholder="(estudiar)" aria-label="Ejercicio 5b" />
+              español juntos.
+            </li>
+
+            <li class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80">
+              <span class="font-bold text-flamingoDark mr-1">6.</span>
+              ¿Tú
+              <input type="text" data-answer="hablas" class="practice-input w-28 text-center mx-1" placeholder="(hablar)" aria-label="Ejercicio 6" />
+              inglés o francés?
+            </li>
+
+            <li class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80">
+              <span class="font-bold text-flamingoDark mr-1">7.</span>
+              Ellos
+              <input type="text" data-answer="son" class="practice-input w-24 text-center mx-1" placeholder="(ser)" aria-label="Ejercicio 7a" />
+              profesores y
+              <input type="text" data-answer="trabajan" class="practice-input w-32 text-center mx-1" placeholder="(trabajar)" aria-label="Ejercicio 7b" />
+              en una escuela.
+            </li>
+
+            <li class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80">
+              <span class="font-bold text-flamingoDark mr-1">8.</span>
+              Usted
+              <input type="text" data-answer="es" class="practice-input w-24 text-center mx-1" placeholder="(ser)" aria-label="Ejercicio 8a" />
+              muy amable; ¿cómo se
+              <input type="text" data-answer="llama" class="practice-input w-28 text-center mx-1" placeholder="(llamar)" aria-label="Ejercicio 8b" />
+              usted?
+            </li>
+          </ol>
+        </div>
+
+        <!-- PARTE C -->
+        <div>
+          <h3 class="font-fredoka text-lg sm:text-xl font-bold text-flamingoDark mb-2 flex flex-wrap items-center gap-2">
+            <span class="bg-softPink px-3 py-1 rounded-xl border border-lightPink">Parte C / Part C</span>
+            <span>Números hasta el 100 <span class="text-sm font-normal en-sub">(Lesson 5)</span></span>
+          </h3>
+          <p class="text-sm text-gray-700 mb-4 font-medium">
+            Escribe con letras o en cifra según corresponda (recuerda las tildes).
+            <span class="block en-sub text-xs mt-0.5">Write the numbers in Spanish words or digits as appropriate (remember accent marks).</span>
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-base font-medium text-eerieBlack">
+            <div class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80 flex items-center justify-between gap-2">
+              <span><strong class="text-flamingoDark">9.</strong> <code>26</code> →</span>
+              <input type="text" data-answer="veintiséis" class="practice-input w-44 text-center" placeholder="en letras..." aria-label="Número 26" />
+            </div>
+
+            <div class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80 flex items-center justify-between gap-2">
+              <span><strong class="text-flamingoDark">10.</strong> <code>74</code> →</span>
+              <input type="text" data-answer="setenta y cuatro" class="practice-input w-44 text-center" placeholder="en letras..." aria-label="Número 74" />
+            </div>
+
+            <div class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80 flex items-center justify-between gap-2">
+              <span><strong class="text-flamingoDark">11.</strong> <code>100</code> →</span>
+              <input type="text" data-answer="cien" class="practice-input w-44 text-center" placeholder="en letras..." aria-label="Número 100" />
+            </div>
+
+            <div class="bg-cloudWhite p-4 rounded-2xl border border-gray-200/80 flex items-center justify-between gap-2">
+              <span><strong class="text-flamingoDark">12.</strong> <em>cuarenta y ocho</em> →</span>
+              <input type="text" data-answer="48" class="practice-input w-28 text-center" placeholder="cifra..." aria-label="Número cuarenta y ocho" />
+            </div>
+          </div>
+        </div>
+
+        <!-- PARTE D -->
+        <div>
+          <h3 class="font-fredoka text-lg sm:text-xl font-bold text-flamingoDark mb-2 flex flex-wrap items-center gap-2">
+            <span class="bg-softPink px-3 py-1 rounded-xl border border-lightPink">Parte D / Part D</span>
+            <span>Mini-reto integrador <span class="text-sm font-normal en-sub">(All Lessons Challenge)</span></span>
+          </h3>
+          <div class="bg-softPink/40 p-4 sm:p-5 rounded-2xl border-2 border-lightPink">
+            <p class="text-base font-medium text-eerieBlack mb-2.5">
+              <strong class="text-flamingoDark">13.</strong> Traduce al español aplicando género, número, <em>ser</em>, verbos en <em>-ar</em> y números:
+              <span class="block en-sub text-xs mt-0.5">Translate into Spanish applying gender, number, ser, -ar verbs, and numbers:</span>
+            </p>
+            <p class="text-sm sm:text-base italic text-gray-700 mb-3 bg-white px-3.5 py-2 rounded-xl border border-lightPink inline-block">
+              "We are students and we study twenty-two words."
+            </p>
+            <input
+              type="text"
+              data-answer="somos estudiantes y estudiamos veintidós palabras|nosotros somos estudiantes y estudiamos veintidós palabras|nosotras somos estudiantes y estudiamos veintidós palabras|nosotros somos estudiantes y nosotros estudiamos veintidós palabras|nosotras somos estudiantes y nosotras estudiamos veintidós palabras"
+              class="practice-input w-full py-2.5 px-4 text-base"
+              placeholder="Escribe la oración completa en español..."
+              aria-label="Ejercicio 13 traducción integradora"
+            />
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mensaje de retroalimentación general -->
+      <div id="feedback-banner" class="hidden mt-6 p-4 rounded-2xl font-semibold text-center text-base transition-all"></div>
+
+      <!-- Botones de Acción 3D -->
+      <div class="flex flex-wrap items-center justify-center gap-4 mt-8 pt-6 border-t-2 border-softPink">
+        <button type="button" id="check-btn" class="btn-3d px-6 py-3 text-base sm:text-lg font-semibold">
+          Verificar respuestas / Check Answers ✨
+        </button>
+        <button type="button" id="reset-btn" class="btn-3d-secondary px-5 py-3 text-base font-semibold">
+          Reiniciar / Reset 🔄
+        </button>
+        <button type="button" id="toggle-key-btn" class="btn-3d-mint px-5 py-3 text-base font-semibold">
+          Ver solucionario / View Answer Key 📖
+        </button>
+      </div>
+
+      <!-- Solucionario Desplegable -->
+      <div id="answer-key-box" class="hidden mt-6 bg-softPink/60 border-2 border-lightPink rounded-2xl p-5 text-sm sm:text-base text-eerieBlack">
+        <h4 class="font-fredoka font-bold text-lg text-flamingoDark mb-3">
+          Solucionario Completo <span class="text-sm font-normal en-sub">/ Complete Answer Key</span>
+        </h4>
+        <ul class="space-y-2">
+          <li><strong>Parte A:</strong> 1. <em>un</em> &nbsp;|&nbsp; 2. <em>El</em> / <em>un</em> &nbsp;|&nbsp; 3. <em>unos</em> &nbsp;|&nbsp; 4. <em>los lápices</em>, <em>las ciudades</em>, <em>los chicos</em>.</li>
+          <li><strong>Parte B:</strong> 5. <em>somos</em> / <em>estudiamos</em> &nbsp;|&nbsp; 6. <em>hablas</em> &nbsp;|&nbsp; 7. <em>son</em> / <em>trabajan</em> &nbsp;|&nbsp; 8. <em>es</em> / <em>llama</em>.</li>
+          <li><strong>Parte C:</strong> 9. <em>veintiséis</em> &nbsp;|&nbsp; 10. <em>setenta y cuatro</em> &nbsp;|&nbsp; 11. <em>cien</em> &nbsp;|&nbsp; 12. <em>48</em>.</li>
+          <li><strong>Parte D:</strong> 13. <em>(Nosotros/Nosotras) somos estudiantes y estudiamos veintidós palabras.</em></li>
+        </ul>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Pie de página oficial -->
+  <footer class="bg-white border-t-2 border-softPink py-6 px-4 text-center text-sm text-gray-600 font-medium mt-10">
+    <p>
+      © 2025 Spanish Lessons with María C. All rights reserved. |
+      <a href="https://preply.in/MAR%C3%8DA6ES19562803102?ts=17970323" target="_blank" rel="noopener noreferrer" class="text-flamingoDark font-bold hover:underline">
+        Find your Spanish class here.
+      </a>
+    </p>
+  </footer>
+
+  <!-- Lógica Interactiva -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const inputs = Array.from(document.querySelectorAll('.practice-input'));
+      const checkBtn = document.getElementById('check-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const toggleKeyBtn = document.getElementById('toggle-key-btn');
+      const answerKeyBox = document.getElementById('answer-key-box');
+      const scoreDisplay = document.getElementById('score-display');
+      const feedbackBanner = document.getElementById('feedback-banner');
+
+      // Normaliza texto (minúsculas, espacios extra y punto final opcional)
+      function normalizeAnswer(str) {
+        return str
+          .toLowerCase()
+          .trim()
+          .replace(/\.+$/, '')
+          .replace(/\s+/g, ' ');
+      }
+
+      // Verifica un input individual
+      function validateSingleInput(input) {
+        const userVal = normalizeAnswer(input.value);
+        const validOptions = input.dataset.answer
+          .split('|')
+          .map(opt => normalizeAnswer(opt));
+
+        input.classList.remove('input-correct', 'input-incorrect');
+
+        if (!userVal) {
+          return false;
+        }
+
+        if (validOptions.includes(userVal)) {
+          input.classList.add('input-correct');
+          return true;
+        } else {
+          input.classList.add('input-incorrect');
+          return false;
+        }
+      }
+
+      // Comprueba todos los ejercicios y actualiza el marcador
+      function checkAllAnswers() {
+        let correctCount = 0;
+        const total = inputs.length;
+
+        inputs.forEach(input => {
+          if (validateSingleInput(input)) {
+            correctCount++;
+          }
+        });
+
+        scoreDisplay.textContent = `${correctCount} / ${total}`;
+
+        feedbackBanner.classList.remove(
+          'hidden',
+          'bg-mintBg',
+          'text-green-900',
+          'border-mintGreen',
+          'bg-softPink',
+          'text-flamingoDark',
+          'border-lightPink'
+        );
+
+        if (correctCount === total) {
+          feedbackBanner.classList.add('bg-mintBg', 'text-green-900', 'border-2', 'border-mintGreen');
+          feedbackBanner.innerHTML = '🎉 ¡Excelente trabajo! Has completado todos los ejercicios correctamente (16/16).<span class="block text-sm font-normal italic mt-1">Excellent job! You completed all exercises correctly.</span>';
+        } else {
+          feedbackBanner.classList.add('bg-softPink', 'text-flamingoDark', 'border-2', 'border-lightPink');
+          feedbackBanner.innerHTML = `✨ Llevas <strong>${correctCount} de ${total}</strong> respuestas correctas. Revisa los espacios marcados en rojo (¡fíjate en las tildes y el género!).<span class="block text-xs font-normal italic mt-1">You have ${correctCount} out of ${total} correct answers. Check the fields marked in red (watch accent marks and gender!).</span>`;
+        }
+      }
+
+      // Avance automático con la tecla Enter
+      inputs.forEach((input, index) => {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            validateSingleInput(input);
+            if (index < inputs.length - 1) {
+              inputs[index + 1].focus();
+            } else {
+              checkAllAnswers();
+            }
+          }
+        });
+
+        // Limpia estado visual mientras el estudiante corrige
+        input.addEventListener('input', () => {
+          input.classList.remove('input-correct', 'input-incorrect');
+        });
+      });
+
+      // Botón Comprobar
+      checkBtn.addEventListener('click', checkAllAnswers);
+
+      // Botón Reiniciar
+      resetBtn.addEventListener('click', () => {
+        inputs.forEach(input => {
+          input.value = '';
+          input.classList.remove('input-correct', 'input-incorrect');
+        });
+        scoreDisplay.textContent = `0 / ${inputs.length}`;
+        feedbackBanner.classList.add('hidden');
+        inputs[0].focus();
+      });
+
+      // Botón Ver / Ocultar Solucionario
+      toggleKeyBtn.addEventListener('click', () => {
+        const isHidden = answerKeyBox.classList.contains('hidden');
+        if (isHidden) {
+          answerKeyBox.classList.remove('hidden');
+          toggleKeyBtn.textContent = 'Ocultar solucionario / Hide Answer Key 🙈';
+        } else {
+          answerKeyBox.classList.add('hidden');
+          toggleKeyBtn.textContent = 'Ver solucionario / View Answer Key 📖';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
